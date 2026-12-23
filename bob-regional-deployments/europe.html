@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBM Bob Enterprise – Europe regional deployment</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#161616;--mut:#525252;--line:#e0e0e0;--accent:#198038}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{background:#161616;color:#fff;padding:28px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{color:#a8a8a8;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:6px 0 8px;font-size:34px;font-weight:300}
+h1 b{font-weight:600}
+header p{color:#c6c6c6;max-width:860px;margin:0 0 20px}
+nav{display:flex;gap:4px;margin-top:8px}
+nav a{padding:10px 20px;color:#c6c6c6;text-decoration:none;border-bottom:3px solid transparent;font-size:14px}
+nav a:hover{color:#fff}nav a.cur{color:#fff;border-bottom-color:var(--accent);background:#262626}
+main.wrap{margin:24px auto 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fact{border-left:4px solid var(--accent);background:#f9f9fb;padding:10px 12px;border-radius:0 6px 6px 0}
+.fact small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.fact span{font-weight:600;font-size:14px}
+svg#diagram{width:100%;height:auto;display:block;background:#fafafa;border-radius:6px;border:1px solid var(--line)}
+.zone rect{fill:#f2f4f8;stroke:#8d8d8d;stroke-width:1.2}
+.zone.aws rect{fill:#fff6ec;stroke:#c45100}
+.zone.client rect{fill:#edf5ff;stroke:#0f62fe}
+.zl{font-size:12px;fill:#393939;font-weight:600}
+.node rect{stroke-width:0;transition:opacity .2s}
+.node text{fill:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.node.client rect{fill:#161616}.node.auth rect{fill:#0f62fe}.node.req rect{fill:#8a3ffc}
+.node.llm rect{fill:#005d5d}.node.data rect{fill:#007d79}.node.meter rect{fill:#c45100}
+.node{cursor:default;transition:opacity .2s}
+.edge{fill:none;stroke-width:2.4;transition:opacity .2s}
+.edge.auth{stroke:#0f62fe}.edge.req{stroke:#8a3ffc}.edge.data{stroke:#007d79}.edge.meter{stroke:#c45100}
+svg.active .edge:not(.on),svg.active .node:not(.on){opacity:.14}
+.edge.on{stroke-width:4.2;stroke-dasharray:9 6;animation:flow 0.7s linear infinite}
+.node.on rect{stroke:#161616;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-15}}
+@media (prefers-reduced-motion:reduce){.edge.on{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.layout{display:grid;grid-template-columns:1fr;gap:20px}
+.ctrl{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;padding:7px 14px;border:1px solid #8d8d8d;background:#fff;border-radius:4px;cursor:pointer}
+button:hover{background:#e8e8e8}button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+ol.steps li{border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;background:#fff}
+ol.steps li:hover{border-color:var(--accent)}
+ol.steps li.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:#f4f8ff}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:600;line-height:28px;font-size:14px}
+ol.steps b{display:block}ol.steps span{font-size:13.5px;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sp{background:#f9f9fb;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.sp b{display:block;margin-bottom:2px}.sp span{font-size:13.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f4f4;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#e8e8e8;font-size:12px}
+.callout{border-left:4px solid #f1c21b;background:#fcf4d6;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.5px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px;border-top:1px solid var(--line)}
+@media(max-width:900px){.facts,.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.facts,.grid3{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap">
+<div class="kicker">IBM Bob SaaS · Regional Deployment Architecture</div>
+<h1>IBM Bob Enterprise – <b>Europe</b></h1>
+<p>Same stack, run from Germany. The services run in IBM Cloud eu-de. Bedrock is reached through a regional endpoint that spreads across six EU regions. The Admin DB Master is in us-east and its Read Replica is in a separate IBM Cloud region, eu-gb (London).</p>
+<nav><a href="us.html" class="">United States</a><a href="japan.html" class="">Japan</a><a href="europe.html" class="cur">Europe</a></nav></div></header>
+<main class="wrap">
+<section class="card"><div class="facts"><div class="fact"><small>Bob backend</small><span>IBM Cloud eu-de</span></div><div class="fact"><small>Bedrock LLMs</small><span>AWS eu-central-1 / eu-south-2, endpoint routes across 6 EU regions</span></div><div class="fact"><small>Admin DB</small><span>Master in us-east, Read Replica in eu-gb</span></div><div class="fact"><small>Replication</small><span>Two-way arrow between Master and RR</span></div></div></section>
+
+<section class="card">
+<h2>Architecture diagram</h2>
+<p class="sub">Redrawn from the IBM Bob Data Flows PDF. Click a step below, or press Play, to light up its path.</p>
+<svg id="diagram" viewBox="0 20 1100 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IBM Bob Enterprise regional deployment, Europe"><defs><marker id="a-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f62fe"/></marker><marker id="a-auth-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f62fe"/></marker><marker id="a-req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a3ffc"/></marker><marker id="a-req-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a3ffc"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#007d79"/></marker><marker id="a-data-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#007d79"/></marker><marker id="a-meter" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c45100"/></marker><marker id="a-meter-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c45100"/></marker></defs><g class="zone client"><rect x="20" y="200" width="170" height="240" rx="12"/><text x="32" y="220" class="zl">Client</text></g><g class="zone ibm"><rect x="240" y="200" width="520" height="400" rx="12"/><text x="252" y="220" class="zl">IBM Cloud – eu-de</text></g><g class="zone aws"><rect x="820" y="200" width="260" height="400" rx="12"/><text x="832" y="220" class="zl">AWS – eu-central-1 / eu-south-2*</text></g><g class="zone ibm"><rect x="240" y="30" width="250" height="140" rx="12"/><text x="252" y="50" class="zl">IBM Cloud – us-east</text></g><g class="zone ibm"><rect x="510" y="30" width="250" height="140" rx="12"/><text x="522" y="50" class="zl">IBM Cloud – eu-gb</text></g><g class="node client" id="n_ide" data-tip="ide"><rect x="40" y="250" width="130" height="60" rx="8"/><text x="105.0" y="285.0" text-anchor="middle">Bob IDE</text></g><path id="e_ide_authn" class="edge auth" d="M170 268 H210 V258 H270" marker-end="url(#a-auth)"/><path id="e_shell_authn" class="edge auth" d="M170 368 H225 V278 H270" marker-end="url(#a-auth)"/><path id="e_authn_authz" class="edge auth" d="M380 268 H430" marker-end="url(#a-auth)"/><path id="e_authz_db" class="edge data" d="M540 268 H645 V131" marker-end="url(#a-data)"/><path id="e_ide_gw" class="edge req" d="M170 292 H242 V400 H360" marker-end="url(#a-req)"/><path id="e_shell_gw" class="edge req" d="M170 392 H252 V424 H360" marker-end="url(#a-req)"/><path id="e_gw_db" class="edge data" d="M425 380 V335 H685 V131" marker-end="url(#a-data)"/><path id="e_gw_inf" class="edge req" d="M490 412 H600" marker-end="url(#a-req)"/><path id="e_gw_bed" class="edge req" d="M475 380 V350 H780 V412 H880" marker-end="url(#a-req)"/><path id="e_gw_redis" class="edge meter" d="M425 444 V482 H325 V520" marker-end="url(#a-meter)"/><path id="e_met_redis" class="edge meter" d="M420 545 H380" marker-end="url(#a-meter)"/><path id="e_met_cos" class="edge meter" d="M530 545 H580" marker-end="url(#a-meter)"/><path id="e_master_rr" class="edge data" d="M430 103 H580" marker-end="url(#a-data)" marker-start="url(#a-data-s)"/><g class="node client" id="n_shell" data-tip="shell"><rect x="40" y="350" width="130" height="60" rx="8"/><text x="105.0" y="385.0" text-anchor="middle">Bob Shell</text></g><g class="node auth" id="n_authn" data-tip="authn"><rect x="270" y="240" width="110" height="56" rx="8"/><text x="325.0" y="273.0" text-anchor="middle">AuthN</text></g><g class="node auth" id="n_authz" data-tip="authz"><rect x="430" y="240" width="110" height="56" rx="8"/><text x="485.0" y="273.0" text-anchor="middle">AuthZ</text></g><g class="node req" id="n_gw" data-tip="gw"><rect x="360" y="380" width="130" height="64" rx="8"/><text x="425.0" y="409.0" text-anchor="middle">Bob Model</text><text x="425.0" y="425.0" text-anchor="middle">Gateway</text></g><g class="node llm" id="n_inf" data-tip="inf"><rect x="600" y="380" width="130" height="64" rx="8"/><text x="665.0" y="409.0" text-anchor="middle">Bob Inference</text><text x="665.0" y="425.0" text-anchor="middle">(LLMs)</text></g><g class="node llm" id="n_bed" data-tip="bed"><rect x="880" y="380" width="140" height="64" rx="8"/><text x="950.0" y="409.0" text-anchor="middle">Amazon Bedrock</text><text x="950.0" y="425.0" text-anchor="middle">(LLMs)</text></g><g class="node meter" id="n_redis" data-tip="redis"><rect x="270" y="520" width="110" height="50" rx="8"/><text x="325.0" y="550.0" text-anchor="middle">Redis</text></g><g class="node meter" id="n_met" data-tip="met"><rect x="420" y="520" width="110" height="50" rx="8"/><text x="475.0" y="550.0" text-anchor="middle">Metering</text></g><g class="node meter" id="n_cos" data-tip="cos"><rect x="580" y="520" width="110" height="50" rx="8"/><text x="635.0" y="550.0" text-anchor="middle">IBM COS</text></g><g class="node data" id="n_master" data-tip="master"><rect x="300" y="75" width="130" height="56" rx="8"/><text x="365.0" y="100.0" text-anchor="middle">Admin DB</text><text x="365.0" y="116.0" text-anchor="middle">(Master)</text></g><g class="node data" id="n_db" data-tip="db"><rect x="580" y="75" width="130" height="56" rx="8"/><text x="645.0" y="100.0" text-anchor="middle">Admin DB</text><text x="645.0" y="116.0" text-anchor="middle">(RR)</text></g></svg>
+<div class="legend"><span><i style="background:#0f62fe"></i>Sign-in</span><span><i style="background:#8a3ffc"></i>Prompt and model traffic</span><span><i style="background:#007d79"></i>Admin data lookups and replication</span><span><i style="background:#c45100"></i>Metering and state</span></div><p class="note">* Uses a regional endpoint on Amazon Bedrock that routes to eu-central-1 (Frankfurt), eu-north-1 (Stockholm), eu-south-1 (Milan), eu-south-2 (Spain), eu-west-1 (Ireland), eu-west-3 (Paris).</p>
+</section>
+
+<section class="card">
+<h2>One request, step by step</h2>
+<p class="sub">A developer types a prompt in Bob IDE. This is the path it takes.</p>
+<div class="ctrl"><button class="pri" id="play">Play request flow</button><button id="reset">Reset</button></div>
+<ol class="steps"><li data-edges="ide_authn,shell_authn" data-nodes="ide,shell,authn"><div class="num">1</div><div><b>Sign in</b><span>Bob IDE or Bob Shell sends credentials to AuthN, which verifies who the user is.</span></div></li><li data-edges="authn_authz,authz_db" data-nodes="authn,authz,db"><div class="num">2</div><div><b>Check permissions</b><span>AuthN hands the verified identity to AuthZ. AuthZ reads the Admin DB Read Replica in eu-gb to find the organisation, plan and allowed models.</span></div></li><li data-edges="ide_gw,shell_gw" data-nodes="ide,shell,gw"><div class="num">3</div><div><b>Send the prompt</b><span>The client sends the prompt, with its proof of identity, to the Bob Model Gateway. Both clients use the same path.</span></div></li><li data-edges="gw_db,gw_redis" data-nodes="gw,db,redis"><div class="num">4</div><div><b>Policy and fast state</b><span>The Gateway checks policy in the Admin DB Read Replica in eu-gb and uses Redis for fast shared state such as counters and limits.</span></div></li><li data-edges="gw_inf,gw_bed" data-nodes="gw,inf,bed"><div class="num">5</div><div><b>Call a model</b><span>The Gateway routes the prompt either to Bob Inference (IBM-hosted) or to Amazon Bedrock in AWS, then returns the answer to the client.</span></div></li><li data-edges="met_redis,met_cos" data-nodes="met,redis,cos"><div class="num">6</div><div><b>Record usage</b><span>Metering updates the live counters in Redis and writes durable usage records to IBM COS.</span></div></li><li data-edges="master_rr" data-nodes="master,db"><div class="num">7</div><div><b>Keep the replica in sync</b><span>In the background, the Admin DB Master (us-east) and the Read Replica exchange changes. This is why local reads stay current.</span></div></li></ol>
+</section>
+
+<section class="card">
+<h2>What is specific to this region</h2>
+<p class="sub">&nbsp;</p>
+<div class="grid3"><div class="sp"><b>Replica in its own region</b><span>Unlike Japan, the Read Replica is not in the same IBM Cloud region as the services. It is in eu-gb, and AuthZ and the Gateway both reach it from eu-de.</span></div><div class="sp"><b>Six-region Bedrock endpoint</b><span>One regional endpoint routes across Frankfurt, Stockholm, Milan, Spain, Ireland and Paris.</span></div><div class="sp"><b>One master</b><span>Admin data has a single source of truth in us-east.</span></div></div>
+</section>
+
+<section class="card">
+<h2>Components</h2>
+<p class="sub">Every box in the diagram and what it does.</p>
+<table><thead><tr><th>Component</th><th>Group</th><th>Role</th></tr></thead><tbody><tr><td><b>Bob IDE</b></td><td><span class="tag">Client</span></td><td>The editor extension where a developer chats with Bob.</td></tr><tr><td><b>Bob Shell</b></td><td><span class="tag">Client</span></td><td>The command-line way to use Bob. It uses the same backend path as the IDE.</td></tr><tr><td><b>AuthN</b></td><td><span class="tag">Identity</span></td><td>Authentication: proves who you are (login, tokens).</td></tr><tr><td><b>AuthZ</b></td><td><span class="tag">Identity</span></td><td>Authorization: decides what you may do (plan, enabled models, admin rights). It reads the Admin DB.</td></tr><tr><td><b>Admin DB</b></td><td><span class="tag">Data</span></td><td>Enterprise administration data used for permission and policy decisions.</td></tr><tr><td><b>Bob Model Gateway</b></td><td><span class="tag">Traffic</span></td><td>The router every AI request passes through. It picks the model backend.</td></tr><tr><td><b>Bob Inference (LLMs)</b></td><td><span class="tag">Models</span></td><td>Models hosted by IBM inside IBM Cloud.</td></tr><tr><td><b>Amazon Bedrock (LLMs)</b></td><td><span class="tag">Models</span></td><td>AWS-hosted models, reached through a regional endpoint.</td></tr><tr><td><b>Redis</b></td><td><span class="tag">State</span></td><td>Fast in-memory store. Receives writes from Metering and is used by the Gateway.</td></tr><tr><td><b>Metering</b></td><td><span class="tag">Accounting</span></td><td>Measures usage so it can be tracked and billed.</td></tr><tr><td><b>IBM COS</b></td><td><span class="tag">Storage</span></td><td>IBM Cloud Object Storage. Durable home for metering output.</td></tr></tbody></table>
+<p></p>
+<div class="callout"><b>Reading note.</b> The PDF shows boxes and arrows only. The one-line roles above are inferred from the component names and standard practice, not taken from IBM text. Arrow directions and region labels come straight from the diagram.</div>
+</section>
+</main>
+<footer>Source: IBM Bob Data Flows (© 2026 IBM Corporation) · Made with IBM Bob</footer>
+<script>
+const svg=document.getElementById('diagram');
+const items=[...document.querySelectorAll('ol.steps li')];
+let cur=-1,timer=null;
+function clear(){svg.classList.remove('active');svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));items.forEach(i=>i.classList.remove('sel'));cur=-1}
+function show(i){clear();const li=items[i];if(!li)return;cur=i;li.classList.add('sel');svg.classList.add('active');
+ li.dataset.edges.split(',').forEach(id=>{const e=document.getElementById('e_'+id);if(e)e.classList.add('on')});
+ li.dataset.nodes.split(',').forEach(id=>{const n=document.getElementById('n_'+id);if(n)n.classList.add('on')})}
+items.forEach((li,i)=>li.addEventListener('click',()=>{stop();cur===i?clear():show(i)}));
+const playBtn=document.getElementById('play');
+function stop(){if(timer){clearInterval(timer);timer=null;playBtn.textContent='Play request flow'}}
+playBtn.addEventListener('click',()=>{if(timer){stop();return}playBtn.textContent='Pause';show((cur+1)%items.length);
+ timer=setInterval(()=>show((cur+1)%items.length),2600)});
+document.getElementById('reset').addEventListener('click',()=>{stop();clear()});
+</script>
+</body></html>
