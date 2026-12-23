@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Bob Shell — Overview & Real-Time Walkthroughs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1f2328;
+      background-color: #ffffff;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3b82d4;
+      background-color: #f0f7ff;
+      border: 1px solid #c8e1fb;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #57606a;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+    p {
+      margin-bottom: 12px;
+    }
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 14px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .diagram-card {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .diagram-card svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .code-block {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #1f2328;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .code-comment {
+      color: #57606a;
+    }
+    .code-highlight {
+      color: #3b82d4;
+      font-weight: 600;
+    }
+    .code-success {
+      color: #1a7f37;
+      font-weight: 600;
+    }
+    .code-error {
+      color: #cf222e;
+    }
+    .example-box {
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #3b82d4;
+      border-radius: 0 6px 6px 0;
+      background-color: #ffffff;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #1f2328;
+    }
+    .step-list {
+      list-style-type: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .step-item {
+      display: flex;
+      margin-bottom: 12px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #f0f7ff;
+      border: 1px solid #c8e1fb;
+      color: #3b82d4;
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .step-content {
+      flex: 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f7f8fa;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 12px;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Terminal & Automation</div>
+      <h1>IBM Bob Shell</h1>
+      <div class="subtitle">Agentic AI software engineering directly inside your command-line interface</div>
+    </header>
+
+    <section>
+      <h2>1. What is Bob Shell?</h2>
+      <p>
+        <strong>Bob Shell</strong> brings the full reasoning and coding capabilities of IBM Bob out of visual editors and directly into your terminal. It executes commands, diagnoses build or test failures, performs codebase-wide refactors, manages git workflows, and interacts with tools using the Model Context Protocol (MCP).
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+          <!-- Main Box -->
+          <rect x="240" y="10" width="200" height="40" rx="6" fill="#f0f7ff" stroke="#3b82d4" stroke-width="1.5"/>
+          <text x="340" y="35" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#1f2328">Bob Shell Engine</text>
+
+          <!-- Split paths -->
+          <path d="M 300 50 L 300 75 L 140 75 L 140 100" fill="none" stroke="#57606a" stroke-width="1.5"/>
+          <path d="M 380 50 L 380 75 L 540 75 L 540 100" fill="none" stroke="#57606a" stroke-width="1.5"/>
+
+          <!-- Interactive Box -->
+          <rect x="40" y="100" width="200" height="70" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+          <text x="140" y="125" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Interactive Mode</text>
+          <text x="140" y="145" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">Command: bob or bob chat</text>
+          <text x="140" y="160" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#3b82d4">Conversational & Step-by-Step</text>
+
+          <!-- Non-Interactive Box -->
+          <rect x="440" y="100" width="200" height="70" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+          <text x="540" y="125" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Non-Interactive Mode</text>
+          <text x="540" y="145" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">Command: bob run "&lt;prompt&gt;"</text>
+          <text x="540" y="160" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#3b82d4">Headless CI/CD & Scripts</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Real-Time Example: Interactive TDD Bug Fix</h2>
+      <p>
+        Imagine you are working in your terminal and your unit tests fail due to a pricing calculation bug. You invoke Bob Shell to run the tests, locate the faulty logic, propose a diff, and validate the solution.
+      </p>
+
+      <div class="example-box">
+        <div class="example-title">Scenario Walkthrough: Order Billing Service</div>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Launch Session</strong>
+              <div class="code-block">
+$ cd /projects/order-billing-service<br>
+$ <span class="code-highlight">bob</span><br>
+Bob Shell v2.0 ready in /projects/order-billing-service
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Prompt Bob Shell</strong>
+              <div class="code-block">
+<span class="code-highlight">Bob&gt;</span> Run pytest, investigate why test_tax_after_discount is failing, fix the logic in src/billing.py, and verify all tests pass.
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Agent Execution & Tool Invocation</strong>
+              <p>Bob executes the test command, reads the files, and discovers that tax was applied prior to discount calculation.</p>
+              <div class="code-block">
+<span class="code-comment">[Tool: execute_command] pytest tests/test_billing.py</span><br>
+<span class="code-error">FAILED tests/test_billing.py::test_tax_after_discount - AssertionError: 108.0 != 100.0</span><br><br>
+<span class="code-comment">[Tool: read_file] src/billing.py</span><br>
+<span class="code-comment">[Tool: apply_diff] src/billing.py</span><br>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; SEARCH<br>
+<span class="code-error">-   taxed_amount = amount * (1 + tax_rate)</span><br>
+<span class="code-error">-   return taxed_amount - discount</span><br>
+=======<br>
+<span class="code-success">+   discounted_amount = max(0.0, amount - discount)</span><br>
+<span class="code-success">+   return discounted_amount * (1 + tax_rate)</span><br>
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; REPLACE
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>Automated Re-validation</strong>
+              <div class="code-block">
+<span class="code-comment">[Tool: execute_command] pytest tests/test_billing.py</span><br>
+<span class="code-success">tests/test_billing.py ................. [100%]</span><br>
+<span class="code-success">✓ 17 passed in 0.38s</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real-Time Example: Non-Interactive Pre-Push Hook</h2>
+      <p>
+        In automated pipelines or local Git hooks, Bob Shell runs without interactive prompts using <code>bob run</code> and API key authentication.
+      </p>
+
+      <div class="code-block">
+<span class="code-comment">#!/usr/bin/env bash</span><br>
+<span class="code-comment"># .git/hooks/pre-push</span><br><br>
+<span class="code-highlight">export</span> BOB_API_KEY="sk-bob-auth-token"<br><br>
+<span class="code-comment"># Run headless verification and security check</span><br>
+<span class="code-highlight">bob run</span> --trust --auto-approve \<br>
+  "Examine git diff against origin/main. Verify no credentials or API keys were committed, ensure functions have JSDoc comments, and execute 'npm test'."
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Common Slash Commands & Flags</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Command / Flag</th>
+            <th>Environment</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>bob</code> or <code>bob chat</code></td>
+            <td>Terminal</td>
+            <td>Starts an interactive, conversational developer session.</td>
+          </tr>
+          <tr>
+            <td><code>bob run "&lt;prompt&gt;"</code></td>
+            <td>Terminal / Scripts</td>
+            <td>Executes a single headless task non-interactively and exits.</td>
+          </tr>
+          <tr>
+            <td><code>/mode &lt;mode_id&gt;</code></td>
+            <td>Interactive Prompt</td>
+            <td>Switches agent persona/tools (e.g., <code>agent</code>, <code>plan</code>, <code>ask</code>).</td>
+          </tr>
+          <tr>
+            <td><code>/help</code></td>
+            <td>Interactive Prompt</td>
+            <td>Lists all available built-in commands and tools.</td>
+          </tr>
+          <tr>
+            <td><code>--trust</code></td>
+            <td>CLI Flag</td>
+            <td>Marks the directory as trusted for tool execution.</td>
+          </tr>
+          <tr>
+            <td><code>--auto-approve</code></td>
+            <td>CLI Flag</td>
+            <td>Suppresses confirmation prompts for autonomous script execution.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Made with IBM Bob
+    </footer>
+  </div>
+</body>
+</html>

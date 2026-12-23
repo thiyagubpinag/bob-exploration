@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Bob Shell vs. Bob IDE — Visual Comparison & Architecture</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1f2328;
+      background-color: #ffffff;
+      padding: 36px 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3b82d4;
+      background-color: #f0f7ff;
+      border: 1px solid #c8e1fb;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #57606a;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    p {
+      margin-bottom: 14px;
+      color: #1f2328;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 18px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-shell {
+      border-top: 4px solid #1f2328;
+    }
+    .card-ide {
+      border-top: 4px solid #3b82d4;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      color: #57606a;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .pill-dark {
+      background-color: #f6f8fa;
+      color: #24292f;
+      border: 1px solid #d0d7de;
+    }
+    .pill-blue {
+      background-color: #f0f7ff;
+      color: #3b82d4;
+      border: 1px solid #c8e1fb;
+    }
+    .diagram-container {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .diagram-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f7f8fa;
+      font-weight: 600;
+      color: #1f2328;
+    }
+    .tag-yes {
+      color: #1a7f37;
+      font-weight: 600;
+      background-color: #dafbe1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      display: inline-block;
+    }
+    .tag-partial {
+      color: #9a6700;
+      font-weight: 600;
+      background-color: #fff8c5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      display: inline-block;
+    }
+    .tag-no {
+      color: #cf222e;
+      font-weight: 600;
+      background-color: #ffebe9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      display: inline-block;
+    }
+    .mockup-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 14px 0;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      background-color: #ffffff;
+    }
+    .mockup-header {
+      background-color: #f6f8fa;
+      padding: 6px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: 600;
+      color: #57606a;
+      display: flex;
+      justify-content: space-between;
+    }
+    .mockup-content {
+      padding: 12px;
+      line-height: 1.5;
+    }
+    .code-comment { color: #57606a; }
+    .code-accent { color: #3b82d4; font-weight: 600; }
+    .code-green { color: #1a7f37; font-weight: 600; }
+    .code-red { color: #cf222e; }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    @media (max-width: 640px) {
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .scenario-box {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .scenario-box h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1f2328;
+    }
+    .scenario-box ul {
+      margin-left: 18px;
+      font-size: 13px;
+      color: #57606a;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 12px;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Architecture & Feature Matrix</div>
+      <h1>IBM Bob Shell vs. Bob IDE</h1>
+      <div class="subtitle">A visual breakdown of differences, execution models, and ideal workflows for terminal vs. GUI agentic engineering</div>
+    </header>
+
+    <section>
+      <h2>1. Architectural Overview</h2>
+      <p>
+        Both <strong>Bob Shell</strong> and <strong>Bob IDE</strong> are powered by the exact same core intelligence, reasoning engine, custom modes, and Model Context Protocol (MCP) tool integrations. The primary divergence lies in their execution context and interface surface.
+      </p>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shared Foundation -->
+          <rect x="180" y="190" width="400" height="55" rx="8" fill="#f0f7ff" stroke="#3b82d4" stroke-width="1.5"/>
+          <text x="380" y="215" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1f2328">Shared IBM Bob Core Engine</text>
+          <text x="380" y="233" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">LLMs • Custom Rules (.bobrules) • MCP Servers • Modes &amp; Slash Commands</text>
+
+          <!-- Left: Bob Shell -->
+          <rect x="40" y="20" width="310" height="120" rx="8" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>
+          <rect x="40" y="20" width="310" height="28" rx="8 8 0 0" fill="#24292f"/>
+          <text x="195" y="39" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Bob Shell (CLI / Terminal)</text>
+          <text x="60" y="70" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• Interactive Terminal UI (zsh, bash, tmux)</text>
+          <text x="60" y="90" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• Headless Automation (<code>bob run</code>)</text>
+          <text x="60" y="110" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• CI/CD, Git Hooks, &amp; Remote SSH</text>
+
+          <!-- Right: Bob IDE -->
+          <rect x="410" y="20" width="310" height="120" rx="8" fill="#ffffff" stroke="#3b82d4" stroke-width="1.5"/>
+          <rect x="410" y="20" width="310" height="28" rx="8 8 0 0" fill="#3b82d4"/>
+          <text x="565" y="39" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Bob IDE (Graphical Editor)</text>
+          <text x="430" y="70" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• Graphical Side Panels &amp; Chat Windows</text>
+          <text x="430" y="90" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• Visual Side-by-Side File Diffs</text>
+          <text x="430" y="110" font-family="-apple-system, sans-serif" font-size="12" fill="#1f2328">• Clickable UI, Status Bar, &amp; Settings Menu</text>
+
+          <!-- Connectors -->
+          <path d="M 195 140 L 195 165 L 300 165 L 300 190" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4"/>
+          <path d="M 565 140 L 565 165 L 460 165 L 460 190" fill="none" stroke="#3b82d4" stroke-width="1.5" stroke-dasharray="4"/>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Side-by-Side Interface Comparison</h2>
+
+      <div class="grid-2">
+        <!-- Bob Shell Visual Card -->
+        <div class="card card-shell">
+          <div class="card-title">
+            <span>Bob Shell</span>
+            <span class="pill pill-dark">CLI Driven</span>
+          </div>
+          <div class="card-subtitle">Terminal window, SSH, tmux, or CI runners</div>
+
+          <div class="mockup-box">
+            <div class="mockup-header">
+              <span>Terminal — zsh</span>
+              <span>80x24</span>
+            </div>
+            <div class="mockup-content">
+              $ <span class="code-accent">bob</span><br>
+              <span class="code-comment"># Interactive agent session</span><br>
+              Bob&gt; /mode agent<br>
+              <span class="code-green">✓ Switched to Agent mode</span><br>
+              Bob&gt; Fix failing auth tests<br>
+              <span class="code-comment">[Tool: apply_diff src/auth.ts]</span><br>
+              <span class="code-green">+ const token = verify(header);</span><br>
+              <span class="code-red">- const token = decode(header);</span>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: #57606a; margin-top: auto;">
+            Lightweight, keyboard-only interaction without opening heavy window managers.
+          </p>
+        </div>
+
+        <!-- Bob IDE Visual Card -->
+        <div class="card card-ide">
+          <div class="card-title">
+            <span>Bob IDE</span>
+            <span class="pill pill-blue">GUI Driven</span>
+          </div>
+          <div class="card-subtitle">Integrated editor panel, sidebars, & tabs</div>
+
+          <div class="mockup-box">
+            <div class="mockup-header">
+              <span>Bob IDE — Editor</span>
+              <span>Tab: auth.ts</span>
+            </div>
+            <div class="mockup-content">
+              <span class="code-comment">[Left Panel: Bob Chat & Mode Dropdown]</span><br>
+              <span class="code-accent">Mode:</span> [Agent ▼]<br>
+              <span class="code-comment">[Editor Split View: Proposed Diff]</span><br>
+              <span class="code-red">Original: const token = decode(...)</span><br>
+              <span class="code-green">Proposed: const token = verify(...)</span><br>
+              <span class="code-accent">[Button: Accept] [Button: Reject]</span>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: #57606a; margin-top: auto;">
+            Rich visual feedback with graphical file pickers, split diffs, and mouse controls.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Comprehensive Feature & Capability Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature / Aspect</th>
+            <th>Bob Shell (CLI)</th>
+            <th>Bob IDE (GUI)</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>User Interface</strong></td>
+            <td>Pure Terminal / ANSI Console</td>
+            <td>Visual Sidebar, Panels, & Tabs</td>
+            <td>Shell is keyboard-first; IDE is visual/mouse-friendly.</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Interactive Automation</strong></td>
+            <td><span class="tag-yes">Native (`bob run`)</span></td>
+            <td><span class="tag-no">Not Supported</span></td>
+            <td>Shell can run headless in CI/CD pipelines, Git hooks, and scripts.</td>
+          </tr>
+          <tr>
+            <td><strong>File Diff Inspection</strong></td>
+            <td><span class="tag-partial">Unified CLI Diffs</span></td>
+            <td><span class="tag-yes">Side-by-Side Visual Editor</span></td>
+            <td>IDE provides clickable accept/reject blocks per chunk.</td>
+          </tr>
+          <tr>
+            <td><strong>Command Execution</strong></td>
+            <td>Direct in active shell</td>
+            <td>Embedded Terminal emulator</td>
+            <td>Shell inherits native terminal environment, pipes, and environment variables.</td>
+          </tr>
+          <tr>
+            <td><strong>Mode Switching</strong></td>
+            <td><code>/mode &lt;id&gt;</code> or <code>--mode</code></td>
+            <td>Dropdown Menu / Status bar</td>
+            <td>Both support Agent, Plan, Ask, and custom modes.</td>
+          </tr>
+          <tr>
+            <td><strong>Remote / SSH Workflow</strong></td>
+            <td><span class="tag-yes">Flawless over SSH / tmux</span></td>
+            <td><span class="tag-partial">Requires Remote Server plugin</span></td>
+            <td>Shell runs over lightweight headless terminal sessions anywhere.</td>
+          </tr>
+          <tr>
+            <td><strong>Slash Commands</strong></td>
+            <td><span class="tag-yes">Full Support</span></td>
+            <td><span class="tag-yes">Full Support</span></td>
+            <td>Commands created in one tool work identically in the other.</td>
+          </tr>
+          <tr>
+            <td><strong>Configuration</strong></td>
+            <td>Files &amp; CLI flags only</td>
+            <td>Settings UI + config files</td>
+            <td>Both honor <code>.bobrules</code> and <code>trustedFolders.json</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. When to Use Which?</h2>
+      <div class="scenario-grid">
+        <div class="scenario-box">
+          <h4>Choose Bob Shell when:</h4>
+          <ul>
+            <li>Working in terminal-centric environments (tmux, Vim, Neovim, Emacs).</li>
+            <li>Writing CI/CD automated test & code review workflows.</li>
+            <li>Operating on remote servers or cloud VMs via SSH.</li>
+            <li>Running batch scripts, migration tasks, or git pre-commit hooks.</li>
+            <li>You prefer fast, distraction-free keyboard navigation.</li>
+          </ul>
+        </div>
+        <div class="scenario-box">
+          <h4>Choose Bob IDE when:</h4>
+          <ul>
+            <li>Building complex multi-file frontend or fullstack UIs.</li>
+            <li>You require visual side-by-side graphical diff inspection.</li>
+            <li>You rely on graphical debugging, breakpoints, and extension ecosystems.</li>
+            <li>Exploring new codebases where visual file trees and breadcrumbs help.</li>
+            <li>Working on rich office artifacts, charts, or visual previews.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with IBM Bob
+    </footer>
+  </div>
+</body>
+</html>
