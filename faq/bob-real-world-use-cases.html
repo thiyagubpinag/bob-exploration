@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Bob — Real-World Enterprise Use Cases & Solutions</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e5e7eb;
+    --text: #1f2328;
+    --muted: #57606a;
+    --blue: #0f62fe;
+    --green: #198038;
+    --purple: #6929c4;
+    --amber: #8a6a00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 20px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    background-color: #edf5ff;
+    border: 1px solid #c8e1fb;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: var(--text);
+  }
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px 0;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 18px 0 8px 0;
+    color: var(--text);
+  }
+  p {
+    margin: 0 0 14px 0;
+  }
+  .highlight-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 18px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-num {
+    background-color: var(--blue);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card h3 { margin: 0; }
+  .card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .scenario-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    margin: 22px 0;
+    overflow: hidden;
+  }
+  .scenario-header {
+    background-color: #f6f8fa;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scenario-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #e5eeff;
+    color: var(--blue);
+  }
+  .scenario-body {
+    padding: 18px;
+  }
+  .stage-row {
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--blue);
+  }
+  .stage-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .stage-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .diagram-container {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 16px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: var(--surface);
+    font-weight: 600;
+  }
+  .code-inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">Enterprise Value &amp; Solutions</div>
+    <h1>What Problem Is IBM Bob Solving Today?</h1>
+    <p class="subtitle">A comprehensive breakdown of real-world enterprise engineering challenges and how IBM Bob solves them in production environments.</p>
+  </header>
+
+  <section>
+    <h2>1. The Four Core Industry Problems Bob Solves</h2>
+    <p>
+      In modern enterprise software engineering, organizations face severe friction between moving fast with AI and maintaining strict security, legacy stability, and regulatory compliance:
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">1</div>
+          <h3>Legacy Tech Debt &amp; Modernization</h3>
+        </div>
+        <p>Decades of core business logic locked in COBOL, PL/I, RPG, or legacy Java 8/WAS that cannot be migrated safely with generic public AI models.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">2</div>
+          <h3>Code Privacy &amp; Data Exfiltration</h3>
+        </div>
+        <p>Regulated organizations cannot risk source code, IP, or customer data being sent to third-party public clouds for model training.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">3</div>
+          <h3>Uncontrolled AI &amp; Code Quality Risks</h3>
+        </div>
+        <p>Developers copying unverified AI code introduces security vulnerabilities (CVEs), hardcoded credentials, and untested regressions into codebases.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">4</div>
+          <h3>Disconnected CI/CD Automation</h3>
+        </div>
+        <p>Most AI coding tools only exist as GUI chat extensions, unable to run autonomously in build pipelines, test runners, or pull request gates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Real-Time Architecture: How Bob Solves These Problems</h2>
+    <div class="diagram-container">
+      <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Input Layer -->
+        <rect x="10" y="25" width="210" height="170" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="115" y="50" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f62fe" text-anchor="middle">1. CONTEXT &amp; GUARDRAILS</text>
+        <rect x="25" y="65" width="180" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="115" y="86" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Air-Gapped / In-Region LLMs</text>
+        <rect x="25" y="107" width="180" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="115" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Zero Model-Training Retention</text>
+        <rect x="25" y="149" width="180" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="115" y="170" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">.bobignore Secret Filtering</text>
+
+        <!-- Arrow 1 -->
+        <path d="M 225 110 L 265 110" stroke="#0f62fe" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Core Engine Layer -->
+        <rect x="275" y="25" width="220" height="170" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="385" y="50" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f62fe" text-anchor="middle">2. AGENTIC VALIDATION LOOP</text>
+        <rect x="290" y="65" width="190" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="385" y="86" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Analysis &amp; OpenRewrite AST</text>
+        <rect x="290" y="107" width="190" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="385" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Build &rarr; Test &rarr; Diagnose Cycle</text>
+        <rect x="290" y="149" width="190" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="385" y="170" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Deterministic Auto-Refactoring</text>
+
+        <!-- Arrow 2 -->
+        <path d="M 500 110 L 540 110" stroke="#0f62fe" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Delivery & Governance Layer -->
+        <rect x="550" y="25" width="200" height="170" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="650" y="50" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f62fe" text-anchor="middle">3. DEPLOY &amp; GOVERN</text>
+        <rect x="565" y="65" width="170" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="650" y="86" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Automated PR Summaries</text>
+        <rect x="565" y="107" width="170" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="650" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Headless CI/CD (Bob Shell)</text>
+        <rect x="565" y="149" width="170" height="34" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="650" y="170" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Central MDM/GPO Policies</text>
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#0f62fe"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Real-World Use Case Scenarios</h2>
+
+    <!-- Scenario 1 -->
+    <div class="scenario-box">
+      <div class="scenario-header">
+        <span>Scenario 1: Mainframe &amp; Banking Logic Modernization</span>
+        <span class="scenario-tag">Financial Services</span>
+      </div>
+      <div class="scenario-body">
+        <p><strong>The Challenge:</strong> A tier-1 global bank runs high-volume transaction processing on 30-year-old COBOL and Java 8 systems. They need to migrate to Java 17 and Open Liberty to reduce operating costs without risking transaction accuracy.</p>
+        <div class="stage-row">
+          <div class="stage-title">Step 1: Automated Behavioral Mapping</div>
+          <div class="stage-desc">Bob analyzes legacy batch jobs, data structures, and copybooks, creating an exact functional dependency map without needing mainframe access.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Step 2: Deterministic Transformation &amp; Continuous Testing</div>
+          <div class="stage-desc">Bob refactors code to cloud-native Jakarta EE and generates automated JUnit test suites matching legacy input/output data. It iterates automatically until all tests pass 100%.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Business Outcome</div>
+          <div class="stage-desc">Migration time reduced by 60%, with zero regressions and verifiable compliance proof for auditors.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario 2 -->
+    <div class="scenario-box">
+      <div class="scenario-header">
+        <span>Scenario 2: Regulated Defense &amp; Healthcare Security (Air-Gapped)</span>
+        <span class="scenario-tag">Healthcare &amp; Public Sector</span>
+      </div>
+      <div class="scenario-body">
+        <p><strong>The Challenge:</strong> A medical healthcare provider must comply with HIPAA/GDPR and strict intellectual property controls. They cannot allow developers to transmit source code or patient data schemas outside their private VPC.</p>
+        <div class="stage-row">
+          <div class="stage-title">Step 1: On-Premises OpenShift Cluster Deployment</div>
+          <div class="stage-desc">Bob is deployed completely inside the customer's private OpenShift cluster with an isolated local inference gateway and dedicated guardrail models.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Step 2: In-Transit &amp; At-Rest Encryption + .bobignore</div>
+          <div class="stage-desc">All prompt traffic is encrypted with TLS 1.3, vector embeddings are stored with AES-256, and credentials in <span class="code-inline">.env</span> files are automatically filtered out.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Business Outcome</div>
+          <div class="stage-desc">100% data sovereignty and regulatory compliance with zero data leakage or external telemetry.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario 3 -->
+    <div class="scenario-box">
+      <div class="scenario-header">
+        <span>Scenario 3: Automated CI/CD PR Audit &amp; Policy Enforcement</span>
+        <span class="scenario-tag">Enterprise DevOps</span>
+      </div>
+      <div class="scenario-body">
+        <p><strong>The Challenge:</strong> An e-commerce engineering team of 200 developers wants to ensure that all Pull Requests adhere to strict coding guidelines, include unit tests, and contain zero leaked credentials.</p>
+        <div class="stage-row">
+          <div class="stage-title">Step 1: Headless Execution with Bob Shell (<span class="code-inline">bob run</span>)</div>
+          <div class="stage-desc">The CI/CD pipeline triggers <span class="code-inline">bob run</span> on every PR, executing custom security and linting skills headlessly.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Step 2: PR Gating &amp; Traceability</div>
+          <div class="stage-desc">Bob inspects the diff against main. If unencrypted secrets or missing unit tests are detected, it blocks the PR and posts a structured summary of what needs fixing.</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-title">Business Outcome</div>
+          <div class="stage-desc">Catches 95% of security and compliance defects before code review, dramatically accelerating release velocity.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Summary Matrix: Traditional AI vs. IBM Bob</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Standard Consumer AI Assistants</th>
+          <th>IBM Bob Enterprise Platform</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Legacy Modernization</strong></td>
+          <td>Generic snippet generation; breaks complex business logic.</td>
+          <td>Deterministic transformations with automated regression test validation.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Privacy</strong></td>
+          <td>Transfers code to public multi-tenant clouds; potential model retention.</td>
+          <td>On-premises / in-region private deployment with zero model training retention.</td>
+        </tr>
+        <tr>
+          <td><strong>CI/CD Integration</strong></td>
+          <td>GUI-only extensions requiring human copy-pasting.</td>
+          <td>Full headless runtime (<span class="code-inline">bob run</span>) for automated pipeline gates.</td>
+        </tr>
+        <tr>
+          <td><strong>Fleet Governance</strong></td>
+          <td>Individual settings per developer machine; no central oversight.</td>
+          <td>Central enterprise policies (MDM, GPO, <span class="code-inline">EnforcedHooks</span>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Made with IBM Bob
+  </footer>
+</div>
+</body>
+</html>

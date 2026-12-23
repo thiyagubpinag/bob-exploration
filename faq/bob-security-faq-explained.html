@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM Bob Security FAQ – Explained Simply</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --text:#1f2328; --muted:#5b6470; --line:#e2e6ec;
+    --blue:#0f62fe; --green:#198038; --amber:#b28600; --red:#da1e28; --purple:#6929c4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif}
+  header{background:#161616;color:#fff;padding:40px 24px}
+  header .wrap{max-width:1040px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:30px;font-weight:600}
+  header p{margin:0;color:#c6c6c6;max-width:760px}
+  main{max-width:1040px;margin:0 auto;padding:24px}
+  section{margin:0 0 36px}
+  h2{font-size:21px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+  @media(max-width:520px){.g2{grid-template-columns:1fr}}
+  .stat .n{font-size:34px;font-weight:600;line-height:1.1}
+  .stat .l{color:var(--muted);font-size:13px}
+  /* column explainer */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .cols div{padding:14px 16px;border-right:1px solid var(--line)}
+  .cols div:last-child{border-right:0}
+  .cols b{display:block;margin-bottom:2px}
+  .cols span{color:var(--muted);font-size:13px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-bottom:6px}
+  .t-blue{background:#e5eeff;color:var(--blue)} .t-green{background:#e3f4e8;color:var(--green)}
+  .t-amber{background:#fff4d1;color:#8a6a00} .t-red{background:#ffe5e7;color:var(--red)} .t-purple{background:#efe6fb;color:var(--purple)}
+  /* bars */
+  .bar-row{display:grid;grid-template-columns:230px 1fr 34px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+  .bar{height:14px;background:#e9edf3;border-radius:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--blue);border-radius:7px}
+  .bar-row b{text-align:right}
+  @media(max-width:600px){.bar-row{grid-template-columns:140px 1fr 28px;font-size:12px}}
+  /* theme cards */
+  .theme h3{margin:0 0 4px;font-size:16px}
+  .theme .ask{color:var(--muted);font-size:13px;margin:0 0 10px;font-style:italic}
+  .theme ul{margin:0;padding-left:18px}
+  .theme li{margin:4px 0}
+  .yes::before{content:"✔ ";color:var(--green);font-weight:700}
+  .no::before{content:"✖ ";color:var(--red);font-weight:700}
+  .part::before{content:"◐ ";color:var(--amber);font-weight:700}
+  ul.plain{list-style:none;padding-left:0!important}
+  ul.plain li{padding-left:0}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .flow .step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13.5px;text-align:center}
+  .flow .step b{display:block;margin-bottom:2px}
+  .flow .arrow{align-self:center;color:var(--muted);font-size:20px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f6;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p,details ul{margin:8px 0 0}
+  .note{background:#fff8e1;border:1px solid #f1dd9b;border-radius:8px;padding:14px 18px}
+  footer{max-width:1040px;margin:0 auto;padding:10px 24px 40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>IBM Bob Security FAQ – Explained Simply</h1>
+    <p>A plain-English walkthrough of <code>Bob Security FAQ for Sales-Approved.XLSX</code>: what is inside it, what it says about Bob’s security, and where the gaps are.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. WHAT IS THIS FILE -->
+<section>
+  <h2>1. What is this Excel file?</h2>
+  <p class="sub">It is a ready-made answer sheet. Customers send security questionnaires, and Sales uses these pre-approved answers to reply consistently.</p>
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card stat"><div class="n">236</div><div class="l">questions with answers</div></div>
+    <div class="card stat"><div class="n">18</div><div class="l">topic groups</div></div>
+    <div class="card stat"><div class="n">4</div><div class="l">columns of real content</div></div>
+    <div class="card stat"><div class="n">12/22/2026</div><div class="l">“Last Modified” date (cell A1)</div></div>
+  </div>
+  <div class="cols">
+    <div><b>A · Topic</b><span>The category, e.g. “Access Controls”.</span></div>
+    <div><b>B · Question</b><span>What the customer asks.</span></div>
+    <div><b>C · Answer</b><span>The approved reply. Often a link or a bullet list.</span></div>
+    <div><b>D · Evidence</b><span>The document that backs the answer up.</span></div>
+  </div>
+  <p class="sub" style="margin-top:10px">Row 1 holds the last-modified date, row 2 the headers, and rows 3–239 the Q&amp;As (one blank row at 125). Rows after 239 are empty.</p>
+</section>
+
+<!-- 2. TOPICS CHART -->
+<section>
+  <h2>2. How the questions are spread out</h2>
+  <p class="sub">Number of Q&amp;As per Topic label in column A. Most of the sheet is about auditing, networking, operations and policies.</p>
+  <div class="card">
+    <div class="bar-row"><span>Audit, Monitoring &amp; Reporting</span><div class="bar"><i style="width:100%"></i></div><b>29</b></div>
+    <div class="bar-row"><span>Network &amp; Infrastructure Security</span><div class="bar"><i style="width:96.5%"></i></div><b>28</b></div>
+    <div class="bar-row"><span>Operations &amp; Deployment</span><div class="bar"><i style="width:96.5%"></i></div><b>28</b></div>
+    <div class="bar-row"><span>Policies &amp; Standards</span><div class="bar"><i style="width:72.4%"></i></div><b>21</b></div>
+    <div class="bar-row"><span>Access Controls</span><div class="bar"><i style="width:69%"></i></div><b>20</b></div>
+    <div class="bar-row"><span>Compliance &amp; Certification</span><div class="bar"><i style="width:69%"></i></div><b>20</b></div>
+    <div class="bar-row"><span>Data Security</span><div class="bar"><i style="width:55.2%"></i></div><b>16</b></div>
+    <div class="bar-row"><span>AI &amp; Model Management</span><div class="bar"><i style="width:51.7%"></i></div><b>15</b></div>
+    <div class="bar-row"><span>System &amp; Infrastructure</span><div class="bar"><i style="width:48.3%"></i></div><b>14</b></div>
+    <div class="bar-row"><span>API &amp; Integration</span><div class="bar"><i style="width:44.8%"></i></div><b>13</b></div>
+    <div class="bar-row"><span>Governance &amp; Risk Management</span><div class="bar"><i style="width:41.4%"></i></div><b>12</b></div>
+    <div class="bar-row"><span>Security Operations</span><div class="bar"><i style="width:24.1%"></i></div><b>7</b></div>
+    <div class="bar-row"><span>Application &amp; Code Security</span><div class="bar"><i style="width:13.8%"></i></div><b>4</b></div>
+    <div class="bar-row"><span>Third Party &amp; Vendor Management</span><div class="bar"><i style="width:10.3%"></i></div><b>3</b></div>
+    <div class="bar-row"><span>HR &amp; Personnel Management</span><div class="bar"><i style="width:6.9%"></i></div><b>2</b></div>
+    <div class="bar-row"><span>Workflows &amp; Approvals</span><div class="bar"><i style="width:6.9%"></i></div><b>2</b></div>
+    <div class="bar-row"><span>AI Security</span><div class="bar"><i style="width:3.4%"></i></div><b>1</b></div>
+    <div class="bar-row"><span>GDPR</span><div class="bar"><i style="width:3.4%"></i></div><b>1</b></div>
+  </div>
+</section>
+
+<!-- 3. BIG PICTURE -->
+<section>
+  <h2>3. The big picture in 6 sentences</h2>
+  <div class="card">
+    <ol style="margin:0;padding-left:20px">
+      <li><b>Bob is a SaaS service</b> with self-hosted (on-prem) also supported. Air-gapped or offline use is not available yet (roadmap).</li>
+      <li><b>Your content is not used to train AI models.</b> The service description says so, and data stays in the region of the data center you use.</li>
+      <li><b>A human approves risky actions.</b> By default Bob asks before it reads files, runs commands or edits content.</li>
+      <li><b>Sign-in is enterprise-grade:</b> SSO through SAML 2.0 or OIDC (Enterprise plan), MFA through IBMid or your own identity provider (IdP), and API keys for automation.</li>
+      <li><b>Certifications:</b> GDPR and ISO 27001 are complete. SOC 2 is still being scoped.</li>
+      <li><b>Many answers are “IBM-wide” policy answers</b> (HR, physical security, incident response, subcontractors) that point to IBM’s general security documents rather than Bob-specific features.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. THEMES -->
+<section>
+  <h2>4. The answers, grouped by what you actually care about</h2>
+  <p class="sub">✔ = supported &nbsp; ✖ = not supported &nbsp; ◐ = partly, or depends on setup</p>
+
+  <div class="grid g2">
+
+    <div class="card theme">
+      <span class="tag t-blue">Privacy</span>
+      <h3>What happens to my data and prompts?</h3>
+      <p class="ask">Rows 9–14, 41, 49, 104, 122, 177</p>
+      <ul class="plain">
+        <li class="yes">Customer data is <b>not used for training</b> any model.</li>
+        <li class="yes">Data is processed through LLMs <b>in the same region</b> as the data center.</li>
+        <li class="yes">Prompt/response pairs are <b>not stored outside the user’s device</b>; IBM does not access them.</li>
+        <li class="yes">Data processed: customer-supplied data plus usage data for billing and telemetry.</li>
+        <li class="yes">IBM does not keep client data after the service ends (per IBM Cloud Services Agreement and DPA).</li>
+        <li class="part">Customers are isolated by account/group; cross-connected services are read-only and one-way.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-green">Identity</span>
+      <h3>Who can log in, and how?</h3>
+      <p class="ask">Rows 15–23, 85–87, 172–173</p>
+      <ul class="plain">
+        <li class="yes">SSO with <b>SAML 2.0 and OIDC</b> (Okta, Entra ID/Azure AD, Google Workspace, Ping…). Needs the <b>Enterprise plan</b>.</li>
+        <li class="yes">MFA: IBMid handles it for IBMid accounts; with SSO, <b>your IdP enforces it</b>.</li>
+        <li class="yes">API keys for CI/CD and automation.</li>
+        <li class="yes">Roles: <b>Admin</b> (dashboard, SSO, users, budgets, analytics) and <b>Member</b> (use Bob, own usage and keys).</li>
+        <li class="yes">Bob only reaches repos that <b>you</b> can already reach; branch protections still apply.</li>
+        <li class="no"><b>SCIM</b> (automatic user provisioning) is not supported yet.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-purple">AI</span>
+      <h3>How are the AI models handled?</h3>
+      <p class="ask">Rows 24–40, 46, 51, 227–230</p>
+      <ul class="plain">
+        <li class="yes">Bob uses a <b>multi-model</b> setup and picks the best model per task (accuracy, speed, cost).</li>
+        <li class="yes">Third-party models are <b>not public</b> systems; IBM does not fine-tune them.</li>
+        <li class="yes">IBM’s own <b>Granite</b> models: IBM has the training-data rights, reviewed bias, and ran red-team tests.</li>
+        <li class="yes">Uses <b>RAG</b> on IBM documentation (customer docs planned).</li>
+        <li class="part">For third-party models, IBM <b>cannot describe</b> the training data; the model providers hold that.</li>
+        <li class="no">Clients cannot have IBM Support set custom guardrails or filters on the inference models.</li>
+        <li class="no">IBM does not commit to delivering models in a safe serialization format such as SafeTensor.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-amber">Safety nets</span>
+      <h3>Can I stop Bob from doing something wrong?</h3>
+      <p class="ask">Rows 10, 28, 35, 39, 42, 128–130, 159, 216, 235</p>
+      <ul class="plain">
+        <li class="yes"><b>Approvals:</b> writes, commands and resource access need a click; auto-approve is optional.</li>
+        <li class="yes"><b>Checkpoints:</b> roll back to an earlier state.</li>
+        <li class="yes"><b>.bobignore:</b> hide secrets and sensitive folders from Bob.</li>
+        <li class="yes"><b>Bobcoin budget:</b> a hard cap on usage.</li>
+        <li class="yes"><b>Group policies (MDM/GPO):</b> admins can switch off capabilities such as web browsing or MCP for the whole organization.</li>
+        <li class="yes"><b>Ask mode</b> is read-only.</li>
+        <li class="part">No internet by default; it can reach outside tools only through MCP servers.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-blue">Protection</span>
+      <h3>Encryption and secrets</h3>
+      <p class="ask">Rows 25–26, 42, 78, 157–158, 191–192, 201</p>
+      <ul class="plain">
+        <li class="yes"><b>In transit:</b> TLS 1.2 or higher (HTTPS) for IDE, CLI, CI/CD and LLM services.</li>
+        <li class="yes"><b>At rest:</b> encrypted; AES-128/256, SHA-2/3.</li>
+        <li class="yes">Keys managed by IBM Cloud following NIST 800-53.</li>
+        <li class="part">Secrets: keep them in environment variables, add <code>.env</code> to <code>.bobignore</code>, and use a pre-commit scanner such as gitleaks.</li>
+        <li class="no">No native endpoint-DLP integration, and no client-side pre-flight prompt screening.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-green">Compliance</span>
+      <h3>Certifications and regulations</h3>
+      <p class="ask">Rows 7–8, 55, 121, 236–239</p>
+      <ul class="plain">
+        <li class="yes"><b>GDPR:</b> complete; a DPO function exists; a privacy impact assessment was done.</li>
+        <li class="yes"><b>ISO 27001:</b> complete.</li>
+        <li class="part"><b>SOC 2:</b> being evaluated; development is being scoped and sized.</li>
+        <li class="yes"><b>EU AI Act:</b> Minimal Risk with transparency duties (Art. 50); compliant with Art. 5; no social scoring, emotion or biometric processing.</li>
+        <li class="yes">Export control: ECCN <b>5D002.C.1</b> (Bob On Prem).</li>
+        <li class="no">Not part of the SWIFT environment.</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-amber">Operations</span>
+      <h3>Where it runs and how it is kept running</h3>
+      <p class="ask">Rows 50, 88–94, 119, 161–188</p>
+      <ul class="plain">
+        <li class="yes">SaaS and self-hosted (on-prem).</li>
+        <li class="yes">Backup/recovery targets: <b>RTO/RPO = 12 hours</b>; customer prompt data is held only in ephemeral storage.</li>
+        <li class="yes">Updates roughly <b>monthly</b>; the user is prompted to install; MDM / silent install is supported.</li>
+        <li class="yes">Enterprise proxies such as Zscaler and Netskope are supported.</li>
+        <li class="yes">24×7 incident monitoring, CIS-hardened services, DDoS protection.</li>
+        <li class="no">No private per-customer connections, and Bob SaaS does not interconnect with client systems.</li>
+        <li class="no">No air-gapped or offline mode today (see roadmap).</li>
+      </ul>
+    </div>
+
+    <div class="card theme">
+      <span class="tag t-purple">Contract</span>
+      <h3>Audits, subcontractors and leaving IBM</h3>
+      <p class="ask">Rows 58, 198–207, 210–226</p>
+      <ul class="plain">
+        <li class="yes">Clients get a sub-processor list, notice of significant changes, and an annual security review of sub-providers.</li>
+        <li class="yes">IBM stays responsible even when work is subcontracted.</li>
+        <li class="yes">On exit: return data in a usable format, then irreversibly delete it, with a tested reversibility plan.</li>
+        <li class="yes">IBM cooperates with client and regulator audits and fixes findings with owners and deadlines.</li>
+        <li class="part">Change notices: advance notice or the right to refuse a change “may not always be available”.</li>
+        <li class="no">IBM does not commit to a post-quantum hybrid cryptography requirement.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5. FLOW -->
+<section>
+  <h2>5. A typical Bob action, step by step</h2>
+  <p class="sub">Built from the answers on approvals, identity and data handling.</p>
+  <div class="flow">
+    <div class="step"><b>1. Sign in</b>IBMid or your SSO (SAML/OIDC) + MFA</div><div class="arrow">→</div>
+    <div class="step"><b>2. You ask Bob</b>Prompt stays on your device</div><div class="arrow">→</div>
+    <div class="step"><b>3. Model chosen</b>Routing picks a model in your region</div><div class="arrow">→</div>
+    <div class="step"><b>4. Bob proposes</b>Edit, command, or file read</div><div class="arrow">→</div>
+    <div class="step"><b>5. You approve</b>.bobignore blocks protected files</div><div class="arrow">→</div>
+    <div class="step"><b>6. Git rules apply</b>Reviews, branch protection, PR policy</div>
+  </div>
+</section>
+
+<!-- 6. GAPS -->
+<section>
+  <h2>6. Honest gaps: what the sheet says “No” or “Not yet” to</h2>
+  <p class="sub">Useful to know before a customer asks.</p>
+  <table>
+    <tr><th>Topic</th><th>Status in the sheet</th></tr>
+    <tr><td>SCIM user provisioning</td><td><span class="tag t-red">Not currently</span></td></tr>
+    <tr><td>SOC 2</td><td><span class="tag t-amber">Evaluating</span></td></tr>
+    <tr><td>Air-gapped / offline</td><td><span class="tag t-amber">Roadmap</span></td></tr>
+    <tr><td>Custom guardrails on inference models (even via IBM Support)</td><td><span class="tag t-red">No</span></td></tr>
+    <tr><td>Client-side prompt screening / DLP wrappers</td><td><span class="tag t-red">Not supported</span></td></tr>
+    <tr><td>Native endpoint-DLP integration</td><td><span class="tag t-red">No</span></td></tr>
+    <tr><td>Software bill of materials (BOM)</td><td><span class="tag t-red">Not provided</span> (a third-party notices file is available for on-prem)</td></tr>
+    <tr><td>Private per-customer connections</td><td><span class="tag t-red">No</span></td></tr>
+    <tr><td>SafeTensor model format; post-quantum hybrid crypto</td><td><span class="tag t-red">No commitment</span></td></tr>
+  </table>
+</section>
+
+<!-- 7. QUALITY NOTES -->
+<section>
+  <h2>7. Things to double-check in the Excel itself</h2>
+  <div class="note">
+    <p style="margin:0 0 8px"><b>While reading all 236 rows I noticed a few quality issues. They do not change the main message, but fix them before sending anything to a customer.</b></p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Topic labels are sometimes off.</b> Example: patch-timeframe and penetration-testing questions sit under “HR &amp; Personnel Management” (rows 131–132), and incident-response questions sit under “Network &amp; Infrastructure Security” (rows 150–156).</li>
+      <li><b>Row 29:</b> the Answer is just “yes”, and the real explanation is in the Evidence column. <b>Row 27:</b> the Answer repeats the question text before the real answer.</li>
+      <li><b>Rows 20 and 21:</b> the Evidence column holds text that belongs to other questions (code generation; robustness testing).</li>
+      <li><b>Row 8</b> (“Is IBM GDPR certified?”) answers with training details rather than a direct certification statement.</li>
+      <li><b>Rows 151–156</b> (incident notification, forensics, reporting) all start with the same generic breach-notification answer.</li>
+      <li><b>Row 163</b> says Bob “does not host or process on behalf of clients”, while row 121 and others describe handling customer data. Wording should be aligned.</li>
+      <li>Typos such as “PII date” (rows 178, 180) and “priviledged” (row 113). Row 125 is blank.</li>
+      <li>Many answers say details are “available under NDA” or “on request”; they are promises, not proof in the sheet.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. FIND ANSWER -->
+<section>
+  <h2>8. Quick “where do I find…” guide</h2>
+  <details><summary>Links to official documents (rows 3–6)</summary>
+    <p>Service Description, Data Process and Protection Datasheet, Data Flow Diagram, and IBM Data Security and Privacy Principles.</p></details>
+  <details><summary>Single sign-on and login questions</summary>
+    <ul><li>Rows 15–17: SSO, IdPs and SAML</li><li>Row 22: MFA</li><li>Row 172: session lock and logout</li></ul></details>
+  <details><summary>AI and model questions</summary>
+    <ul><li>Rows 27–38: hosting, robustness, training data, bias, provenance in PRs</li><li>Rows 227–230: public AI, serialization, token limits (Bobcoins)</li></ul></details>
+  <details><summary>Logging, incidents and audit</summary>
+    <ul><li>Rows 83–84: audit logs and SIEM streaming</li><li>Rows 137–149: log content, retention, protection</li><li>Rows 150–156: incident handling</li></ul></details>
+  <details><summary>Business continuity and exit</summary>
+    <ul><li>Rows 88–94: BCDR, backups, RTO/RPO</li><li>Rows 217–226: infrastructure change, deletion, reversibility, termination</li></ul></details>
+  <details><summary>EU AI Act and export control</summary>
+    <ul><li>Rows 236–238: AI Act classification</li><li>Row 239: ECCN 5D002.C.1</li></ul></details>
+</section>
+
+</main>
+
+<footer>
+  Source: <code>faq/Bob Security FAQ for Sales-Approved.XLSX</code> (Sheet1, last modified 12/22/2026). Row numbers refer to that sheet. This page is a summary; always confirm against the linked IBM documents before sharing with customers.
+</footer>
+
+</body>
+</html>

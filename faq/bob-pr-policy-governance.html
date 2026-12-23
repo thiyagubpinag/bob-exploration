@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Bob — PR Policy Enforcement & Governance</title>
+<style>
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: #ffffff;
+    color: #1f2328;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #3b82d4;
+    background-color: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #1f2328;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: #57606a;
+    margin: 0;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 28px 0 12px 0;
+    color: #1f2328;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 16px 0 6px 0;
+    color: #1f2328;
+  }
+  p {
+    margin: 0 0 12px 0;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .card {
+    background-color: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .card h3 {
+    margin-top: 0;
+    color: #1f2328;
+  }
+  .card p {
+    font-size: 13px;
+    color: #57606a;
+    margin-bottom: 0;
+  }
+  .diagram-wrapper {
+    background-color: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f7f8fa;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+  .code-inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    background-color: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">Security &amp; Compliance</div>
+    <h1>IBM Bob — PR Policy Enforcement &amp; Governance</h1>
+    <p class="subtitle">Overview of automated guardrails, enterprise fleet policies, and pull request controls for AI-assisted engineering.</p>
+  </header>
+
+  <section>
+    <h2>1. Executive Summary</h2>
+    <p>
+      IBM Bob's PR Policy Enforcement &amp; Governance framework ensures that code produced or modified with AI assistance meets enterprise security standards, maintainability requirements, and organizational compliance before merging into production repositories.
+    </p>
+
+    <div class="diagram-wrapper">
+      <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="20" width="180" height="140" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="100" y="45" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#3b82d4" text-anchor="middle">DEVELOPER WORKSPACE</text>
+        <rect x="25" y="60" width="150" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="100" y="82" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">AI Context &amp; Prompts</text>
+        <rect x="25" y="106" width="150" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="100" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Local Checkpoints</text>
+
+        <path d="M 190 90 L 235 90" stroke="#3b82d4" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="245" y="20" width="190" height="140" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="340" y="45" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#3b82d4" text-anchor="middle">BOB POLICY CONTROLS</text>
+        <rect x="260" y="60" width="160" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="340" y="82" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Security Meta-Rules</text>
+        <rect x="260" y="106" width="160" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="340" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Enforced Admin Hooks</text>
+
+        <path d="M 435 90 L 480 90" stroke="#3b82d4" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <rect x="490" y="20" width="180" height="140" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+        <text x="580" y="45" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#3b82d4" text-anchor="middle">PR &amp; MERGE GOVERNANCE</text>
+        <rect x="505" y="60" width="150" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="580" y="82" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Structured PR Summary</text>
+        <rect x="505" y="106" width="150" height="36" rx="4" fill="#f7f8fa" stroke="#e5e7eb"/>
+        <text x="580" y="128" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle">Human Peer Review</text>
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#3b82d4"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Key Governance Pillars</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Standardized PR Descriptions</h3>
+        <p>Bob inspects commit history and code diffs to generate uniform summaries covering rationale, grouped changes, and risk notes for peer reviewers.</p>
+      </div>
+      <div class="card">
+        <h3>Central Enterprise Policies</h3>
+        <p>IT administrators enforce configuration profiles across macOS (MDM), Windows (ADMX/GPO), and Linux (/etc/bob/policy.json) with non-overridable settings.</p>
+      </div>
+      <div class="card">
+        <h3>Non-Negotiable Meta-Rules</h3>
+        <p>Prompt-level security rules strictly prevent hardcoded credentials, enforce TLS 1.2+ encryption, and prohibit End-of-Life (EOL) open-source packages.</p>
+      </div>
+      <div class="card">
+        <h3>Mandatory Lifecycle Hooks</h3>
+        <p><span class="code-inline">EnforcedHooks</span> execute administrative scripts and audit loggers prior to tool use, ensuring compliance checks cannot be bypassed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Comparison: Governed vs. Ungoverned Workflow</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Without Policy Enforcement</th>
+          <th>With Bob Governance Controls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PR Clarity</strong></td>
+          <td>Sparse or inconsistent PR notes; reviewers must guess intent and edge cases.</td>
+          <td>Structured summaries detailing intent, architectural trade-offs, and risk areas.</td>
+        </tr>
+        <tr>
+          <td><strong>Secret Exposure</strong></td>
+          <td>Risk of accidental commit of API keys or sensitive environment files.</td>
+          <td>Automatic masking, strict meta-rules against credentials, and <span class="code-inline">.bobignore</span> filtering.</td>
+        </tr>
+        <tr>
+          <td><strong>Security Standards</strong></td>
+          <td>Ad-hoc developer practices; risk of outdated libraries or weak ciphers.</td>
+          <td>Mandated secure algorithms (AES-256), TLS 1.2/1.3, and active package verification.</td>
+        </tr>
+        <tr>
+          <td><strong>Audit &amp; Oversight</strong></td>
+          <td>No centralized visibility into AI tool actions or workspace operations.</td>
+          <td>Immutable audit hooks (<span class="code-inline">EnforcedHooks</span>) logging activity to central infrastructure.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Enterprise Implementation Checklist</h2>
+    <ul>
+      <li><strong>Deploy Central Policies:</strong> Distribute <span class="code-inline">policy.json</span> or MDM profiles to lock backend gateway endpoints (<span class="code-inline">GatewayUrl</span>).</li>
+      <li><strong>Activate Mandatory Hooks:</strong> Configure <span class="code-inline">EnforcedHooks</span> to trigger automated SAST/linter passes on every tool invocation.</li>
+      <li><strong>Enforce Workspace Ignored Patterns:</strong> Maintain repository-level <span class="code-inline">.bobignore</span> files to prevent ingestion of sensitive credentials.</li>
+      <li><strong>Mandate Human Peer Review:</strong> Require human sign-off on generated PRs prior to merging into protected base branches.</li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    Made with IBM Bob
+  </div>
+</div>
+</body>
+</html>

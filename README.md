@@ -43,7 +43,11 @@ A centralized technical repository containing architectural blueprints, regional
 │   ├── bob-shell-vs-ide-comparison.html   # Detailed Matrix: Bob Shell vs. Bob IDE
 │   └── bob-headless-cicd-example.html     # Headless CI/CD & Automated Security Auditor
 └── faq/
-    ├── Bob Security FAQ for Sales-Approved.XLSX  # Sales-Approved Security & Compliance FAQ
+    ├── bob-real-world-use-cases.html             # Real-World Enterprise Use Cases & Solutions
+    ├── bob-pr-policy-governance.html             # PR Policy Enforcement & Enterprise Fleet Governance
+    ├── bob-security-faq-search.html              # Interactive Offline Security FAQ Search Engine
+    ├── bob-security-faq-explained.html           # Plain-English Security FAQ Explanations & Examples
+    ├── Bob Security FAQ for Sales-Approved.XLSX  # Sales-Approved Security & Compliance FAQ (Source)
     └── IBM Bob FAQ.PDF                           # Comprehensive Product & Architecture FAQ
 ```
 
@@ -248,8 +252,12 @@ jobs:
 
 ## Security & Product FAQs
 
-The `faq/` directory contains verified documentation and sales-approved responses regarding security, compliance, data handling, and product capabilities:
-- **`Bob Security FAQ for Sales-Approved.XLSX`**: Structured matrix of enterprise security questions covering telemetry, model training boundaries, zero data retention (ZDR), encryption standards, and SOC2/ISO certifications.
+The `faq/` directory contains verified documentation, interactive offline tools, and sales-approved responses regarding security, compliance, data handling, and product capabilities:
+- **[`faq/bob-real-world-use-cases.html`](faq/bob-real-world-use-cases.html)**: Comprehensive breakdown of modern enterprise challenges (legacy modernization, air-gapped data sovereignty, CI/CD automated validation) and real-world banking/healthcare solutions.
+- **[`faq/bob-pr-policy-governance.html`](faq/bob-pr-policy-governance.html)**: Deep-dive into automated PR summaries, central MDM/GPO enterprise policies (`policy.json`), non-overridable security meta-rules, and immutable `EnforcedHooks`.
+- **[`faq/bob-security-faq-search.html`](faq/bob-security-faq-search.html)**: Fast, fully offline, searchable knowledge base covering all 236 sales-approved IBM Bob security, privacy, and compliance FAQs.
+- **[`faq/bob-security-faq-explained.html`](faq/bob-security-faq-explained.html)**: Plain-English explanations and real-world analogies for all approved security Q&As.
+- **`Bob Security FAQ for Sales-Approved.XLSX`**: Master spreadsheet of enterprise security questions covering telemetry, model training boundaries, zero data retention (ZDR), encryption standards, and SOC2/ISO certifications.
 - **`IBM Bob FAQ.PDF`**: Comprehensive guide covering deployment models, platform requirements, LLM integrations, and developer workflows.
 
 ---
@@ -266,3 +274,4 @@ To view the interactive diagrams, state machine flows, and comparison matrices:
    - **Regional Deployments**: [`bob-deployments/us.html`](bob-deployments/us.html), [`bob-deployments/europe.html`](bob-deployments/europe.html), [`bob-deployments/japan.html`](bob-deployments/japan.html)
    - **Bob for Z Architecture**: [`bob-ppz-deployments/bob-for-z.html`](bob-ppz-deployments/bob-for-z.html)
    - **Bob Shell Guides**: [`bob-shell/bob-shell-guide.html`](bob-shell/bob-shell-guide.html), [`bob-shell/bob-shell-vs-ide-comparison.html`](bob-shell/bob-shell-vs-ide-comparison.html), [`bob-shell/bob-headless-cicd-example.html`](bob-shell/bob-headless-cicd-example.html)
+   - **Governance & FAQ Visualizers**: [`faq/bob-real-world-use-cases.html`](faq/bob-real-world-use-cases.html), [`faq/bob-pr-policy-governance.html`](faq/bob-pr-policy-governance.html), [`faq/bob-security-faq-search.html`](faq/bob-security-faq-search.html), [`faq/bob-security-faq-explained.html`](faq/bob-security-faq-explained.html)
