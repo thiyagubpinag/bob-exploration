@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bob IDE vs. Bob Shell: Headless CI/CD Security Auditor Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1f2328;
+      background-color: #ffffff;
+      padding: 36px 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3b82d4;
+      background-color: #f0f7ff;
+      border: 1px solid #c8e1fb;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #57606a;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    p {
+      margin-bottom: 14px;
+      color: #1f2328;
+    }
+    .diagram-container {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .diagram-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .step-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    .step-header {
+      background-color: #f6f8fa;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-badge {
+      background-color: #3b82d4;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .step-body {
+      padding: 16px;
+    }
+    .code-block {
+      background-color: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #1f2328;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    .code-comment { color: #57606a; }
+    .code-keyword { color: #cf222e; font-weight: 600; }
+    .code-string { color: #0a3069; }
+    .code-accent { color: #3b82d4; font-weight: 600; }
+    .code-green { color: #1a7f37; font-weight: 600; }
+    .code-red { color: #cf222e; }
+
+    .terminal-runner {
+      background-color: #24292f;
+      color: #f0f6fc;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 14px 0;
+    }
+    .term-prompt { color: #58a6ff; font-weight: 600; }
+    .term-error { color: #ff7b72; }
+    .term-success { color: #7ee787; }
+    .term-dim { color: #8b949e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f7f8fa;
+      font-weight: 600;
+    }
+    .callout {
+      border-left: 4px solid #3b82d4;
+      background-color: #f0f7ff;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 12px;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Real-World Case Study</div>
+      <h1>Bob IDE vs. Bob Shell: Headless Execution</h1>
+      <div class="subtitle">Why you build agentic skills inside Bob IDE and run them headlessly in CI/CD using Bob Shell</div>
+    </header>
+
+    <section>
+      <h2>1. The Big Picture: Authoring vs. Runtime</h2>
+      <p>
+        A common question is: <em>"If we can develop headless skills and scripts inside Bob IDE, why can't Bob IDE run on headless CI/CD runners?"</em>
+      </p>
+      <div class="callout">
+        <strong>The Key Insight:</strong> <strong>Bob IDE</strong> is an interactive graphical development workbench (requires a display, window manager, and human mouse/keyboard input). <strong>Bob Shell (<code>bob run</code>)</strong> is the lightweight CLI runtime engine designed to execute those exact skills headlessly inside servers, containers, Git hooks, and CI/CD pipelines.
+      </div>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+          <!-- Step 1: IDE -->
+          <rect x="20" y="30" width="220" height="140" rx="8" fill="#ffffff" stroke="#3b82d4" stroke-width="1.5"/>
+          <rect x="20" y="30" width="220" height="28" rx="8 8 0 0" fill="#f0f7ff"/>
+          <text x="130" y="49" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b82d4">1. Author in Bob IDE (GUI)</text>
+          <text x="35" y="80" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Write SKILL.md &amp; prompts</text>
+          <text x="35" y="100" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Test interactively in chat panel</text>
+          <text x="35" y="120" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Visually inspect file diffs</text>
+          <text x="35" y="145" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" fill="#57606a">Environment: Developer Laptop</text>
+
+          <!-- Arrow 1 -->
+          <path d="M 240 100 L 275 100" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Step 2: Git -->
+          <rect x="280" y="45" width="180" height="110" rx="8" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+          <text x="370" y="70" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#1f2328">2. Git Repository</text>
+          <text x="295" y="95" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">• Commit `.bob/skills/`</text>
+          <text x="295" y="115" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">• Commit CI workflow YAML</text>
+          <text x="295" y="135" font-family="-apple-system, sans-serif" font-size="11" fill="#57606a">• Open Pull Request</text>
+
+          <!-- Arrow 2 -->
+          <path d="M 460 100 L 495 100" fill="none" stroke="#57606a" stroke-width="2"/>
+
+          <!-- Step 3: Shell -->
+          <rect x="500" y="30" width="240" height="140" rx="8" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>
+          <rect x="500" y="30" width="240" height="28" rx="8 8 0 0" fill="#24292f"/>
+          <text x="620" y="49" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3. Run in Bob Shell (`bob run`)</text>
+          <text x="515" y="80" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Headless execution in CI/CD</text>
+          <text x="515" y="100" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Authenticates with $BOB_API_KEY</text>
+          <text x="515" y="120" font-family="-apple-system, sans-serif" font-size="11" fill="#1f2328">• Auto-approves &amp; returns exit code</text>
+          <text x="515" y="145" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" fill="#57606a">Environment: Ubuntu Runner (No GUI)</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Step-by-Step Walkthrough: PR Security Auditor</h2>
+
+      <!-- Step 1 Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">Phase 1</span>
+          <span>Develop &amp; Test Skill in Bob IDE</span>
+        </div>
+        <div class="step-body">
+          <p>You write the reusable audit skill definition inside Bob IDE at <code>.bob/skills/pr-security-audit/SKILL.md</code>:</p>
+          <div class="code-block">
+---<br>
+name: pr-security-audit<br>
+description: Scans git diff for exposed API keys, passwords, or SQL injection risks.<br>
+---<br><br>
+# Instructions<br>
+1. Run git diff against origin/main to inspect modified lines.<br>
+2. Detect security risks: hardcoded secrets, raw JWTs, or unsanitized queries.<br>
+3. If issues are found, print a structured vulnerability report and exit with error.<br>
+4. If clean, output "AUDIT PASSED".
+          </div>
+          <p>In Bob IDE's interactive chat, you test it: <code>/use_skill pr-security-audit</code>, visually verifying that your rules correctly catch sample vulnerabilities.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">Phase 2</span>
+          <span>Configure Automated GitHub Actions Workflow</span>
+        </div>
+        <div class="step-body">
+          <p>To run this check automatically on every Pull Request, you add <code>.github/workflows/security-audit.yml</code>:</p>
+          <div class="code-block">
+<span class="code-keyword">name</span>: Bob Pull Request Security Audit<br>
+<span class="code-keyword">on</span>: [pull_request]<br><br>
+<span class="code-keyword">jobs</span>:<br>
+  <span class="code-keyword">audit</span>:<br>
+    <span class="code-keyword">runs-on</span>: ubuntu-latest<br>
+    <span class="code-keyword">steps</span>:<br>
+      - <span class="code-keyword">name</span>: Checkout Repository<br>
+        <span class="code-keyword">uses</span>: actions/checkout@v4<br>
+        <span class="code-keyword">with</span>:<br>
+          <span class="code-keyword">fetch-depth</span>: 0<br><br>
+      - <span class="code-keyword">name</span>: Install Bob Shell CLI<br>
+        <span class="code-keyword">run</span>: npm install -g @ibm/bob-shell<br><br>
+      - <span class="code-keyword">name</span>: Execute Headless Security Audit<br>
+        <span class="code-keyword">env</span>:<br>
+          <span class="code-keyword">BOB_API_KEY</span>: ${{ secrets.BOB_API_KEY }}<br>
+        <span class="code-keyword">run</span>: |<br>
+          <span class="code-accent">bob run</span> --trust --auto-approve \<br>
+            "Execute the pr-security-audit skill against this pull request. If vulnerabilities are found, fail the build."
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">Phase 3</span>
+          <span>Headless Execution on Remote CI Runner</span>
+        </div>
+        <div class="step-body">
+          <p>When the PR is created, here is what happens in the cloud virtual machine:</p>
+          <div class="terminal-runner">
+<span class="term-dim"># 1. Why Bob IDE cannot run here:</span><br>
+$ bob-ide --run-audit<br>
+<span class="term-error">Error: Cannot open display: No X11/Wayland display server found.</span><br>
+<span class="term-dim">(IDE requires graphical windowing libraries and human event loop)</span><br><br>
+<span class="term-dim"># 2. What Bob Shell executes seamlessly:</span><br>
+$ <span class="term-prompt">bob run --trust --auto-approve "Execute the pr-security-audit skill..."</span><br>
+<span class="term-dim">[Bob Shell] Initializing headless agent session...</span><br>
+<span class="term-dim">[Bob Shell] Loaded skill: pr-security-audit from .bob/skills/</span><br>
+<span class="term-dim">[Tool: execute_command] git diff origin/main</span><br>
+<span class="term-dim">[Bob Shell] Analyzing modified files...</span><br><br>
+====================================================<br>
+<span class="term-error">[SECURITY AUDIT FAILURE]</span><br>
+File: src/config/database.ts:18<br>
+Issue: Hardcoded database password string detected!<br>
+====================================================<br><br>
+<span class="term-error">Process exited with code 1. GitHub Actions check failed.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Role Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th>Bob IDE</th>
+            <th>Bob Shell (<code>bob run</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary Role</strong></td>
+            <td>Skill &amp; Code Development Workbench</td>
+            <td>Headless Automation Runtime Engine</td>
+          </tr>
+          <tr>
+            <td><strong>Display Requirement</strong></td>
+            <td>Requires Graphical OS / Display Server</td>
+            <td>100% Headless (CLI / TTY / Pipes)</td>
+          </tr>
+          <tr>
+            <td><strong>Authentication</strong></td>
+            <td>Interactive SSO / Browser Login</td>
+            <td>Environment Variable (<code>BOB_API_KEY</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Human In The Loop</strong></td>
+            <td>Interactive prompt-by-prompt review</td>
+            <td>Fully autonomous with <code>--auto-approve</code></td>
+          </tr>
+          <tr>
+            <td><strong>Execution Triggers</strong></td>
+            <td>Developer clicks / prompts</td>
+            <td>Git hooks, CI/CD runners, cron scripts</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Made with IBM Bob
+    </footer>
+  </div>
+</body>
+</html>
