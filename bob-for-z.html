@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBM Bob Premium Package for Z – architecture explained</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#161616;--mut:#525252;--line:#e0e0e0;--accent:#0f62fe;--teal:#007d79;--green:#0e6027;--purple:#8a3ffc;--orange:#c45100}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{background:#161616;color:#fff;padding:28px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{color:#a8a8a8;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:6px 0 8px;font-size:34px;font-weight:300}
+h1 b{font-weight:600}
+header p{color:#c6c6c6;max-width:860px;margin:0 0 20px}
+nav{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+nav a{padding:10px 20px;color:#c6c6c6;text-decoration:none;border-bottom:3px solid transparent;font-size:14px}
+nav a:hover{color:#fff;border-bottom-color:var(--accent);background:#262626}
+main.wrap{margin:24px auto 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px;scroll-margin-top:12px}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:16px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fact{border-left:4px solid var(--accent);background:#f9f9fb;padding:10px 12px;border-radius:0 6px 6px 0}
+.fact small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.fact span{font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sp{background:#f9f9fb;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.sp b{display:block;margin-bottom:2px}.sp span{font-size:13.5px;color:var(--mut)}
+.role{border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:14px;background:#fff}
+.role.t{border-top-color:var(--teal)}.role.l{border-top-color:var(--accent)}.role.p{border-top-color:var(--green)}
+.role .big{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.role h4{margin:2px 0 6px;font-size:17px}
+.role p{margin:0 0 6px;font-size:13.5px;color:var(--mut)}
+.role .an{font-size:13px;background:#f4f4f4;border-radius:4px;padding:6px 8px;margin-top:6px}
+.vs{border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff}
+.vs.bad{border-left:5px solid #da1e28}.vs.good{border-left:5px solid #198038}
+.vs h4{margin:0 0 6px;font-size:15px}
+.q{background:#f4f4f4;border-radius:4px;padding:6px 10px;font-size:13.5px;margin-bottom:6px}
+.ans{font-size:13.5px;color:var(--mut);margin:0}
+code,.mono{font-family:"IBM Plex Mono",Menlo,Consolas,monospace;font-size:12.5px}
+pre.facts-box{background:#161616;color:#e0e0e0;border-radius:6px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.55;margin:8px 0 0}
+pre.facts-box .k{color:#78a9ff}pre.facts-box .s{color:#42be65}pre.facts-box .c{color:#8d8d8d}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:6px 0}
+.chain .pill{flex:1 1 140px;min-width:140px;background:#edf5ff;border:1px solid #a6c8ff;border-radius:6px;padding:10px 12px;font-size:13px;position:relative;margin-right:22px}
+.chain .pill:last-child{margin-right:0}
+.chain .pill b{display:block;font-size:13.5px}
+.chain .pill:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;margin-top:-6px;border-left:11px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.chain .pill.t{background:#e5f6f6;border-color:#9ef0f0}.chain .pill.g{background:#defbe6;border-color:#a7f0ba}.chain .pill.o{background:#fff2e8;border-color:#ffd9be}.chain .pill.p{background:#f6f2ff;border-color:#d4bbff}
+svg.diagram{width:100%;height:auto;display:block;background:#fafafa;border-radius:6px;border:1px solid var(--line)}
+.zone rect{fill:#f2f4f8;stroke:#8d8d8d;stroke-width:1.2}
+.zone.aws rect{fill:#fff6ec;stroke:#c45100}
+.zone.client rect{fill:#edf5ff;stroke:#0f62fe}
+.zone.cust rect{fill:#e5f6f6;stroke:#007d79}
+.zone.ide rect{fill:#eef7ee;stroke:#0e6027}
+.zone.cloud rect{fill:#edf5ff;stroke:#0f62fe}
+.zone.inner rect{fill:#fff;stroke:#a8a8a8;stroke-dasharray:4 3}
+.zone.model rect{fill:#fff;stroke:#007d79}
+.zone.orange rect{fill:#fff7f0;stroke:#c45100;stroke-dasharray:5 3}
+.zl{font-size:12px;fill:#393939;font-weight:600}
+.zs{font-size:10px;fill:#525252}
+.lbl{font-size:10.5px;fill:#393939;font-weight:600}
+.node rect{stroke-width:0}
+.node text{fill:#fff;font-size:12.5px;font-weight:600;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.node text.s2{font-size:10px;font-weight:400;opacity:.9}
+.node{transition:opacity .2s}
+.node.person rect{fill:#161616}.node.ide rect{fill:#0f62fe}.node.tool rect{fill:#0e6027}
+.node.zu rect{fill:#007d79}.node.rf rect{fill:#8a3ffc}.node.cloud rect{fill:#0043ce}
+.node.ai rect{fill:#4589ff}.node.meter rect{fill:#c45100}.node.auth rect{fill:#198038}
+.node.gw rect{fill:#8a3ffc}.node.inf rect{fill:#b28600}.node.data rect{fill:#0072c3}
+.node.opt rect{fill:#e5f6f6;stroke:#007d79;stroke-width:2;stroke-dasharray:5 4}
+.node.opt text{fill:#005d5d}
+.node.cfg rect{fill:#fff2e8;stroke:#c45100;stroke-width:2}.node.cfg text{fill:#8a3800}
+.node.mod rect{fill:#edf5ff;stroke:#0f62fe;stroke-width:1.5}.node.mod text{fill:#0043ce}
+.edge{fill:none;stroke-width:2.4;transition:opacity .2s}
+.edge.ask{stroke:#161616}.edge.fact{stroke:#007d79}.edge.llm{stroke:#0f62fe}.edge.meter{stroke:#c45100}.edge.data{stroke:#8a3ffc}
+svg.active .edge:not(.on),svg.active .node:not(.on){opacity:.14}
+.edge.on{stroke-width:4.2;stroke-dasharray:9 6;animation:flow .7s linear infinite}
+.node.on rect{stroke:#161616;stroke-width:3;stroke-dasharray:none}
+@keyframes flow{to{stroke-dashoffset:-15}}
+@media (prefers-reduced-motion:reduce){.edge.on{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ctrl{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;padding:7px 14px;border:1px solid #8d8d8d;background:#fff;border-radius:4px;cursor:pointer}
+button:hover{background:#e8e8e8}button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+ol.steps li{border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;background:#fff}
+ol.steps li:hover{border-color:var(--accent)}
+ol.steps li.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:#f4f8ff}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:600;line-height:28px;font-size:14px}
+ol.steps b{display:block}ol.steps span{font-size:13.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f4f4;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#e8e8e8;font-size:12px}
+.callout{border-left:4px solid #f1c21b;background:#fcf4d6;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.5px;margin-top:12px}
+.callout.info{border-left-color:var(--accent);background:#edf5ff}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px;border-top:1px solid var(--line)}
+@media(max-width:900px){.facts,.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.facts,.grid3{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap">
+<div class="kicker">IBM Bob · Premium Package for Z · Architecture explained from the root</div>
+<h1>Bob for Z – <b>how it really works</b></h1>
+<p>Bob for Z splits the job in two. A static-analysis engine (Z Understand) supplies exact facts about your mainframe code. A language model supplies explanation and code generation. The Bob IDE agent connects them. Every box in the SaaS and On-prem diagrams belongs to one of those jobs, or to the plumbing that keeps it secure and metered.</p>
+<nav><a href="#root">The root idea</a><a href="#saas">SaaS</a><a href="#onprem">On-prem</a><a href="#compare">Compare</a><a href="#components">Components</a></nav></div></header>
+<main class="wrap">
+
+<section class="card"><div class="facts"><div class="fact"><small>Two user modes</small><span>Z Architect · Z Code</span></div><div class="fact"><small>Exact facts from</small><span>Z Understand (static analysis)</span></div><div class="fact"><small>Language ability from</small><span>LLMs: IBM-hosted or Amazon Bedrock</span></div><div class="fact"><small>Deployment options</small><span>SaaS · On-prem (OCP)</span></div></div></section>
+
+<section class="card" id="root">
+<h2>1. The root problem</h2>
+<p class="sub">Mainframe estates hold millions of lines of COBOL, PL/I, JCL and Assembler. Programs call each other, share copybooks and DB2 tables, and run in batch jobs and CICS transactions.</p>
+<p>A plain AI assistant fails here for two reasons. It <b>cannot see the whole application</b>, because it only knows what you paste into the prompt. And it <b>guesses</b> when it lacks facts. Bob for Z fixes both by giving each job to the part that is best at it.</p>
+
+<h3>Three parts, three jobs</h3>
+<div class="grid3">
+<div class="role t"><div class="big">Part 1</div><h4>Z Understand</h4><p>Parses all the code once and stores exact facts: call graphs, data flow, paragraphs, variables, tables touched.</p><div class="an"><b>Analogy:</b> a librarian with a perfect card catalog. Never wrong, but does not write essays.</div></div>
+<div class="role l"><div class="big">Part 2</div><h4>The LLM</h4><p>Reads code, explains it, writes new code and proposes refactoring in natural language.</p><div class="an"><b>Analogy:</b> a smart consultant. Reasons well, but only if you hand over the facts.</div></div>
+<div class="role p"><div class="big">Part 3</div><h4>Bob IDE + Z extension</h4><p>The agent. It asks Z Understand first, then briefs the LLM, using Workflows, Commands and Skills.</p><div class="an"><b>Analogy:</b> a project manager who consults the librarian, then briefs the consultant.</div></div>
+</div>
+
+<h3>Same question, two ways</h3>
+<div class="grid2">
+<div class="vs bad"><h4>LLM alone</h4><div class="q">Who calls <code>CALCPAY</code>, and what breaks if I change it?</div><p class="ans">It has never seen your other 4,000 programs. It produces a plausible-sounding list such as "probably PAYRUN01". That is a guess, and it may miss a batch job or name a program that does not exist.</p></div>
+<div class="vs good"><h4>LLM + Z Understand</h4><div class="q">Who calls <code>CALCPAY</code>, and what breaks if I change it?</div><p class="ans">The agent first asks Z Understand. It gets the exact list of callers, the DB2 tables used and the variables shared. The LLM then explains the impact in plain language, using those facts.</p></div>
+</div>
+
+<h3>The pattern behind every diagram</h3>
+<div class="chain">
+<div class="pill"><b>1. Ask</b>User asks in Z Architect or Z Code mode.</div>
+<div class="pill t"><b>2. Facts</b>Agent queries Z Understand for exact answers.</div>
+<div class="pill g"><b>3. Brief</b>Agent packs question, code and facts into a prompt.</div>
+<div class="pill"><b>4. Answer</b>Backend routes it to an LLM, which replies.</div>
+<div class="pill o"><b>5. Record</b>Auth, policy and metering run alongside.</div>
+</div>
+<div class="callout info"><b>Why the split matters.</b> Remove Z Understand and the LLM must guess the call graph. Remove the LLM and you have facts but no explanation or generated code.</div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="a-ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#161616"/></marker>
+<marker id="a-ask-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#161616"/></marker>
+<marker id="a-fact" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#007d79"/></marker>
+<marker id="a-fact-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#007d79"/></marker>
+<marker id="a-llm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f62fe"/></marker>
+<marker id="a-llm-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f62fe"/></marker>
+<marker id="a-meter" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c45100"/></marker>
+<marker id="a-meter-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c45100"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a3ffc"/></marker>
+<marker id="a-data-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a3ffc"/></marker>
+</defs></svg>
+
+<section class="card flow" id="saas">
+<h2>2. SaaS architecture</h2>
+<p class="sub">IBM runs the "brain" in the cloud. You run only the analysis engine (Z Understand) in your own environment. Press Play, or click a step, to follow Priya's request through the diagram.</p>
+
+<div class="ctrl"><button class="pri play">Play request flow</button><button class="reset">Reset</button></div>
+<svg class="diagram" viewBox="0 0 1240 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bob Premium Package for Z SaaS architecture">
+
+<g class="zone client"><rect x="20" y="30" width="150" height="190" rx="12"/><text x="32" y="46" class="zl">Users</text></g>
+<g class="zone cust"><rect x="220" y="30" width="380" height="185" rx="12"/><text x="232" y="46" class="zl">Customer environment · Linux VM / OCP / zCX</text></g>
+<g class="zone ide"><rect x="20" y="290" width="590" height="190" rx="12"/><text x="227" y="306" class="zl">Bob IDE (agentic)</text></g>
+<g class="zone inner"><rect x="215" y="315" width="380" height="150" rx="10"/><text x="227" y="332" class="zl">Premium Package for Z – Extension</text><text x="405" y="448" class="zs" text-anchor="middle">Tools the agent can call</text></g>
+<g class="zone cloud"><rect x="640" y="30" width="330" height="470" rx="12"/><text x="652" y="46" class="zl">IBM Bob in Cloud</text></g>
+<g class="zone aws"><rect x="1000" y="30" width="220" height="140" rx="12"/><text x="1012" y="46" class="zl">AWS (us-east)</text></g>
+
+<path class="edge ask" id="e_arch_agent" d="M35 85 H27 V340 H38" marker-end="url(#a-ask)"/>
+<path class="edge ask" id="e_dev_agent" d="M95 200 V323" marker-end="url(#a-ask)"/>
+<path class="edge ask" id="e_agent_ext" d="M160 375 H213" marker-end="url(#a-ask)"/>
+<path class="edge fact" id="e_tools_cust" d="M405 370 V100"/>
+<path class="edge fact" id="e_t_zu" d="M405 87 H392" marker-end="url(#a-fact)"/>
+<path class="edge fact" id="e_t_rf" d="M405 165 H392" marker-end="url(#a-fact)"/>
+<text x="413" y="260" class="lbl">Services</text>
+<path class="edge fact" id="e_zu_db" d="M390 87 H418" marker-end="url(#a-fact)" marker-start="url(#a-fact-s)"/>
+<path class="edge llm" id="e_ide_be" d="M610 395 H625 V95 H713" marker-end="url(#a-llm)" marker-start="url(#a-llm-s)"/>
+<path class="edge llm" id="e_be_llm" d="M805 120 V168" marker-end="url(#a-llm)"/>
+<path class="edge llm" id="e_be_bed" d="M895 95 H1028" marker-end="url(#a-llm)"/>
+<path class="edge data" id="e_be_admin" d="M715 108 H690 V285 H713" marker-end="url(#a-data)" marker-start="url(#a-data-s)"/>
+<path class="edge meter" id="e_be_meter" d="M895 108 H935 V370 H805 V398" marker-end="url(#a-meter)"/>
+<path class="edge meter" id="e_met_redis" d="M763 425 H741" marker-end="url(#a-meter)"/>
+<path class="edge meter" id="e_met_cos" d="M847 425 H869" marker-end="url(#a-meter)"/>
+
+<g class="node person" id="n_arch"><rect x="35" y="60" width="120" height="50" rx="6"/><text x="95" y="78">Architect</text><text x="95" y="95" class="s2">Z Architect mode</text></g>
+<g class="node person" id="n_dev"><rect x="35" y="150" width="120" height="50" rx="6"/><text x="95" y="168">Developer</text><text x="95" y="185" class="s2">Z Code mode</text></g>
+<g class="node ide" id="n_agent"><rect x="40" y="325" width="120" height="60" rx="6"/><text x="100" y="347">Bob agent</text><text x="100" y="365" class="s2">plans and calls tools</text></g>
+<g class="node tool" id="n_wf"><rect x="230" y="370" width="110" height="50" rx="6"/><text x="285" y="395">Workflows</text></g>
+<g class="node tool" id="n_cmd"><rect x="350" y="370" width="110" height="50" rx="6"/><text x="405" y="395">Commands</text></g>
+<g class="node tool" id="n_skill"><rect x="470" y="370" width="110" height="50" rx="6"/><text x="525" y="395">Skills</text></g>
+<g class="node zu" id="n_zu"><rect x="240" y="62" width="150" height="50" rx="6"/><text x="315" y="80">Z Understand</text><text x="315" y="97" class="s2">static analysis</text></g>
+<g class="node zu" id="n_db"><rect x="420" y="62" width="160" height="50" rx="6"/><text x="500" y="80">Analysis project</text><text x="500" y="97" class="s2">+ Z Understand database</text></g>
+<g class="node rf" id="n_rf"><rect x="240" y="140" width="150" height="50" rx="6"/><text x="315" y="158">Refactoring</text><text x="315" y="175" class="s2">assistance</text></g>
+<g class="node opt" id="n_doc"><rect x="420" y="140" width="160" height="50" rx="6"/><text x="500" y="158">Documentation Gen</text><text x="500" y="175" class="s2">optional</text></g>
+<g class="node cloud" id="n_be"><rect x="715" y="70" width="180" height="50" rx="6"/><text x="805" y="88">Bob Backend services</text><text x="805" y="105" class="s2">front door of the cloud</text></g>
+<g class="node ai" id="n_llm"><rect x="715" y="170" width="180" height="50" rx="6"/><text x="805" y="188">Large language models</text><text x="805" y="205" class="s2">IBM-hosted</text></g>
+<g class="node data" id="n_admin"><rect x="715" y="260" width="180" height="50" rx="6"/><text x="805" y="278">Admin DB</text><text x="805" y="295" class="s2">PostgreSQL</text></g>
+<g class="node meter" id="n_redis"><rect x="655" y="400" width="84" height="50" rx="6"/><text x="697" y="425">Redis</text></g>
+<g class="node meter" id="n_meter"><rect x="763" y="400" width="84" height="50" rx="6"/><text x="805" y="425">Metering</text></g>
+<g class="node meter" id="n_cos"><rect x="871" y="400" width="84" height="50" rx="6"/><text x="913" y="418">IBM COS</text><text x="913" y="435" class="s2">Parquet</text></g>
+<g class="node ai" id="n_bed"><rect x="1030" y="70" width="160" height="50" rx="6"/><text x="1110" y="88">Amazon Bedrock</text><text x="1110" y="105" class="s2">LLMs</text></g>
+</svg>
+<div class="legend"><span><i style="background:#161616"></i>User request</span><span><i style="background:#007d79"></i>Facts from Z Understand</span><span><i style="background:#0f62fe"></i>Prompt and model traffic</span><span><i style="background:#8a3ffc"></i>Admin data</span><span><i style="background:#c45100"></i>Metering and state</span></div>
+
+<h3>One request, step by step</h3>
+<p class="sub">Example: Priya, a mainframe developer, asks <code>"Explain CALCPAY and extract the overtime calculation into a service."</code></p>
+<ol class="steps">
+<li data-edges="dev_agent" data-nodes="dev,agent"><div class="num">1</div><div><b>Ask in Z Code mode</b><span>Priya types the request in Bob IDE. Z Code mode tells the agent this is a close-to-the-code task.</span></div></li>
+<li data-edges="agent_ext" data-nodes="agent,wf,cmd,skill"><div class="num">2</div><div><b>Plan and pick tools</b><span>The agent decides it needs facts first. It reaches for the extension's Workflows, Commands and Skills.</span></div></li>
+<li data-edges="tools_cust,t_zu,zu_db" data-nodes="cmd,skill,zu,db"><div class="num">3</div><div><b>Get exact facts</b><span>A command queries Z Understand in the customer environment. The answers come from the parsed code database, not from a model.</span></div></li>
+<li data-edges="ide_be,be_llm,be_bed" data-nodes="agent,be,llm,bed"><div class="num">4</div><div><b>Brief the LLM</b><span>The IDE sends the question, the code and the facts to Bob Backend services. The backend routes the prompt to an IBM-hosted model or to Amazon Bedrock.</span></div></li>
+<li data-edges="tools_cust,t_rf" data-nodes="wf,rf"><div class="num">5</div><div><b>Extract the service</b><span>The refactoring workflow uses Refactoring assistance to pick exactly which block and variables move into the new program. The LLM writes the code around it.</span></div></li>
+<li data-edges="be_admin,be_meter,met_redis,met_cos" data-nodes="be,admin,meter,redis,cos"><div class="num">6</div><div><b>Policy and metering</b><span>The backend checks entitlement in the Admin DB. Metering updates live counters in Redis and writes durable usage records to IBM COS.</span></div></li>
+</ol>
+
+<h3>What Z Understand hands the agent in step 3</h3>
+<pre class="facts-box"><span class="c">// exact facts, not guesses</span>
+<span class="k">program</span>:   <span class="s">CALCPAY</span>
+<span class="k">paragraphs</span>: 0100-INIT, 0200-GROSS-PAY, <span class="s">0300-OVERTIME</span>, 0400-WRITE-REPORT
+<span class="k">0300-OVERTIME</span>  reads  WS-HOURS, WS-RATE    writes  WS-OT-PAY
+<span class="k">called by</span>:  PAYRUN01
+<span class="k">calls</span>:      TAXCALC
+<span class="k">reads DB2</span>:  EMPLOYEE</pre>
+<p class="note">The paragraph and program names above are illustrative, made up to show the kind of facts returned.</p>
+
+<div class="callout info"><b>The Architect's version.</b> Marcus works in Z Architect mode and asks, "If I change the EMPLOYEE table, what breaks?" The agent queries the Z Understand database for every program that touches that table. The LLM then summarizes the impact, and the optional Documentation Generation can write it up. Nothing new is needed in the diagram, only a different starting point (the Architect box).</div>
+
+<div class="grid3" style="margin-top:14px">
+<div class="sp"><b>Stays in your environment</b><span>The analysis project and the Z Understand database sit in the customer box, so the exact code analysis runs there.</span></div>
+<div class="sp"><b>Runs in IBM cloud</b><span>Backend services, IBM-hosted LLMs, Admin DB and metering.</span></div>
+<div class="sp"><b>Runs in AWS</b><span>Amazon Bedrock models in us-east, reached from the Bob backend.</span></div>
+</div>
+</section>
+
+<section class="card flow" id="onprem">
+<h2>3. On-prem architecture</h2>
+<p class="sub">Same idea, fully self-hosted. The whole Bob backend, including Z Understand, runs inside the customer's data center on Red Hat OpenShift. Nothing depends on IBM's cloud, and the customer chooses where the model runs.</p>
+
+<div class="ctrl"><button class="pri play">Play request flow</button><button class="reset">Reset</button></div>
+<svg class="diagram" viewBox="0 0 1240 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bob Premium Package for Z on-prem architecture">
+
+<g class="zone client"><rect x="20" y="30" width="200" height="420" rx="12"/><text x="32" y="46" class="zl">Front-end tier</text></g>
+<g class="zone ibm"><rect x="250" y="20" width="660" height="510" rx="12"/><text x="262" y="38" class="zl">IBM Bob Premium Package for Z</text></g>
+<g class="zone inner"><rect x="270" y="48" width="620" height="318" rx="10"/><text x="282" y="64" class="zl">Backend tier – service plane</text><text x="465" y="64" class="zs">runs on Red Hat OpenShift (OCP)</text></g>
+<g class="zone cust"><rect x="290" y="250" width="320" height="100" rx="10"/><text x="300" y="266" class="zl">Z Understand serving stack</text></g>
+<g class="zone orange"><rect x="650" y="250" width="220" height="100" rx="10"/><text x="660" y="266" class="zl">Bob deployment management</text></g>
+<g class="zone inner"><rect x="270" y="408" width="620" height="112" rx="10"/><text x="282" y="424" class="zl">Backend tier – data plane</text></g>
+<g class="zone model"><rect x="930" y="40" width="290" height="110" rx="10"/><text x="942" y="56" class="zl">Model hosting – option 1</text></g>
+<g class="zone model"><rect x="930" y="170" width="290" height="110" rx="10"/><text x="942" y="186" class="zl">Model hosting – option 2</text></g>
+<g class="zone model"><rect x="930" y="300" width="290" height="110" rx="10"/><text x="942" y="316" class="zl">Model hosting – option 3</text></g>
+
+<path class="edge ask" id="e_o_ide_gw" d="M190 82 H245 V192 H298" marker-end="url(#a-ask)"/>
+<path class="edge ask" id="e_o_sh_gw" d="M190 142 H245" />
+<path class="edge ask" id="e_o_dash_gw" d="M190 202 H245 V192"/>
+<text x="198" y="228" class="lbl">Cluster ingress</text>
+<path class="edge data" id="e_o_auth_gw" d="M360 114 V168" marker-end="url(#a-data)"/>
+<path class="edge llm" id="e_o_gw_svc" d="M420 192 H468" marker-end="url(#a-llm)"/>
+<path class="edge llm" id="e_o_svc_inf" d="M540 168 V116" marker-end="url(#a-llm)"/>
+<path class="edge fact" id="e_o_zuc_ing" d="M190 302 H313" marker-end="url(#a-fact)"/>
+<text x="198" y="284" class="lbl">Z Understand</text><text x="198" y="296" class="lbl">ingress</text>
+<path class="edge fact" id="e_o_ing_zsv" d="M435 302 H453" marker-end="url(#a-fact)"/>
+<path class="edge llm" id="e_o_inf_m1" d="M610 92 H928" marker-end="url(#a-llm)"/>
+<path class="edge llm" id="e_o_inf_m2" d="M900 92 V232 H948" marker-end="url(#a-llm)"/>
+<path class="edge llm" id="e_o_inf_m3" d="M900 92 V362 H948" marker-end="url(#a-llm)"/>
+<text x="640" y="84" class="lbl">Model gateway routing</text>
+<path class="edge data" id="e_o_svc_pds" d="M610 192 H625 V400 H480 V438" marker-end="url(#a-data)"/>
+<path class="edge data" id="e_o_svc_rag" d="M625 400 H675 V438" marker-end="url(#a-data)"/>
+<path class="edge meter" id="e_o_ctl_op" d="M190 380 H640 V307 H663" marker-end="url(#a-meter)"/>
+
+<g class="node ide" id="n_o_ide"><rect x="40" y="60" width="150" height="44" rx="6"/><text x="115" y="82">Bob IDE</text></g>
+<g class="node ide" id="n_o_sh"><rect x="40" y="120" width="150" height="44" rx="6"/><text x="115" y="142">BobShell</text></g>
+<g class="node person" id="n_o_dash"><rect x="40" y="180" width="150" height="44" rx="6"/><text x="115" y="202">Admin dashboard</text></g>
+<g class="node zu" id="n_o_zuc"><rect x="40" y="280" width="150" height="44" rx="6"/><text x="115" y="302">Z Understand</text></g>
+<g class="node cfg" id="n_o_ctl"><rect x="40" y="358" width="150" height="44" rx="6"/><text x="115" y="380">Admin CLI: bobctl</text></g>
+<g class="node auth" id="n_o_auth"><rect x="300" y="70" width="120" height="44" rx="6"/><text x="360" y="92">Authentication</text></g>
+<g class="node gw" id="n_o_gw"><rect x="300" y="170" width="120" height="44" rx="6"/><text x="360" y="192">API gateway</text></g>
+<g class="node cloud" id="n_o_svc"><rect x="470" y="170" width="140" height="44" rx="6"/><text x="540" y="186">Bob services</text><text x="540" y="202" class="s2">core platform</text></g>
+<g class="node inf" id="n_o_inf"><rect x="470" y="70" width="140" height="44" rx="6"/><text x="540" y="86">Inference service</text><text x="540" y="102" class="s2">model gateway</text></g>
+<g class="node zu" id="n_o_ing"><rect x="305" y="280" width="130" height="44" rx="6"/><text x="370" y="302">Ingress</text></g>
+<g class="node zu" id="n_o_zsv"><rect x="455" y="280" width="140" height="44" rx="6"/><text x="525" y="296">Z Understand</text><text x="525" y="312" class="s2">services</text></g>
+<g class="node cfg" id="n_o_op"><rect x="665" y="285" width="190" height="44" rx="6"/><text x="760" y="301">Bob operator</text><text x="760" y="317" class="s2">lifecycle and deployments</text></g>
+<g class="node data" id="n_o_pds"><rect x="300" y="438" width="230" height="56" rx="6"/><text x="415" y="458">Platform data stores</text><text x="415" y="476" class="s2">operational, config, session, metadata</text></g>
+<g class="node data" id="n_o_rag"><rect x="560" y="438" width="230" height="56" rx="6"/><text x="675" y="458">Knowledge and RAG data</text><text x="675" y="476" class="s2">documents, embeddings, indexes</text></g>
+<g class="node mod" id="n_o_m1"><rect x="950" y="72" width="250" height="56" rx="6"/><text x="1075" y="92">Private infrastructure</text><text x="1075" y="110" class="s2">see documentation for supported models</text></g>
+<g class="node mod" id="n_o_m2"><rect x="950" y="202" width="250" height="56" rx="6"/><text x="1075" y="222">Public cloud</text><text x="1075" y="240" class="s2">see documentation for supported models</text></g>
+<g class="node mod" id="n_o_m3"><rect x="950" y="332" width="250" height="56" rx="6"/><text x="1075" y="352">Private infrastructure</text><text x="1075" y="370" class="s2">see documentation for supported models</text></g>
+</svg>
+<div class="legend"><span><i style="background:#161616"></i>Client traffic</span><span><i style="background:#007d79"></i>Z Understand traffic</span><span><i style="background:#0f62fe"></i>Prompt and model traffic</span><span><i style="background:#8a3ffc"></i>Identity and data</span><span><i style="background:#c45100"></i>Administration</span></div>
+
+<h3>Follow the request</h3>
+<ol class="steps">
+<li data-edges="o_ide_gw,o_sh_gw,o_dash_gw" data-nodes="o_ide,o_sh,o_dash,o_gw"><div class="num">1</div><div><b>Enter through cluster ingress</b><span>Bob IDE, BobShell and the Admin dashboard all reach the cluster through the same ingress, which hands them to the API gateway.</span></div></li>
+<li data-edges="o_auth_gw" data-nodes="o_auth,o_gw"><div class="num">2</div><div><b>Authenticate</b><span>The Authentication server verifies the identity, and the API gateway only forwards requests that pass.</span></div></li>
+<li data-edges="o_zuc_ing,o_ing_zsv" data-nodes="o_zuc,o_ing,o_zsv"><div class="num">3</div><div><b>Facts from Z Understand</b><span>Z Understand has its own ingress. Code analysis questions reach the Z Understand serving stack, not the Bob services.</span></div></li>
+<li data-edges="o_gw_svc" data-nodes="o_gw,o_svc"><div class="num">4</div><div><b>Reach core platform services</b><span>The gateway passes the request to Bob services, which run the agent-facing platform logic.</span></div></li>
+<li data-edges="o_svc_inf,o_inf_m1,o_inf_m2,o_inf_m3" data-nodes="o_svc,o_inf,o_m1,o_m2,o_m3"><div class="num">5</div><div><b>Model gateway routing</b><span>The Inference service picks one of three model-hosting options: private infrastructure, public cloud, or a second private option.</span></div></li>
+<li data-edges="o_svc_pds,o_svc_rag" data-nodes="o_svc,o_pds,o_rag"><div class="num">6</div><div><b>Read and write data</b><span>Bob services use the data plane. Platform data stores hold operational, configuration, session and metadata. Knowledge and RAG data holds documents, embeddings and indexes.</span></div></li>
+<li data-edges="o_ctl_op" data-nodes="o_ctl,o_op"><div class="num">7</div><div><b>Administer</b><span>An administrator runs <code>bobctl</code>, which drives the Bob operator to install, upgrade and manage the deployment.</span></div></li>
+</ol>
+
+<div class="grid3" style="margin-top:14px">
+<div class="sp"><b>Why choose on-prem</b><span>Regulated customers such as banks, governments and insurers that cannot send source code outside their walls.</span></div>
+<div class="sp"><b>What you gain</b><span>Full control over where code, data and the model live, and a self-managed upgrade path through the operator.</span></div>
+<div class="sp"><b>What you take on</b><span>Running OpenShift, the Bob platform and the Z Understand stack yourself.</span></div>
+</div>
+<div class="callout"><b>Reading note.</b> The diagram says "Refer to documentation for supported models" for all three hosting options, so this page does not list any specific models.</div>
+</section>
+
+<section class="card" id="compare">
+<h2>4. Which one fits</h2>
+<p class="sub">Same product idea, two deployment options.</p>
+<div class="grid2">
+<div class="role l"><div class="big">Fastest to start</div><h4>SaaS</h4><p>IBM runs the backend, LLMs, Admin DB and metering. You run only Z Understand in your own Linux VM, OCP or zCX.</p><div class="an">Use when speed matters and sending prompts to IBM Cloud is acceptable.</div></div>
+<div class="role t"><div class="big">Most control</div><h4>On-prem</h4><p>Everything runs on your OpenShift cluster. You pick one of three model-hosting options.</p><div class="an">Use when source code cannot leave your walls.</div></div>
+</div>
+<div class="callout"><b>Open question.</b> The diagrams do not state exactly what data leaves the customer environment in SaaS mode (full source or only snippets). Confirm with IBM security documentation before deciding.</div>
+</section>
+
+<section class="card" id="components">
+<h2>5. Every box and what it does</h2>
+<p class="sub">Roles are inferred from component names and the arrows, not quoted from IBM text.</p>
+<table><thead><tr><th>Component</th><th>Group</th><th>Role</th></tr></thead><tbody>
+<tr><td><b>Architect / Developer</b></td><td><span class="tag">Users</span></td><td>Architect uses Z Architect mode for big-picture analysis. Developer uses Z Code mode to explain, generate and refactor code.</td></tr>
+<tr><td><b>Bob IDE (agentic)</b></td><td><span class="tag">Client</span></td><td>The editor where users work. The agent plans and calls tools in a loop.</td></tr>
+<tr><td><b>Premium Package for Z extension</b></td><td><span class="tag">Tools</span></td><td>Adds Workflows (multi-step recipes), Commands (single actions) and Skills (packaged know-how).</td></tr>
+<tr><td><b>Z Understand</b></td><td><span class="tag">Analysis</span></td><td>Static analysis engine. Builds exact facts about programs, paragraphs, variables, calls and tables.</td></tr>
+<tr><td><b>Analysis project and database</b></td><td><span class="tag">Analysis</span></td><td>The parsed source and the extracted facts that the agent queries.</td></tr>
+<tr><td><b>Documentation Generation</b></td><td><span class="tag">Optional</span></td><td>Turns analysis facts into program documentation. Drawn dashed, so optional.</td></tr>
+<tr><td><b>Refactoring assistance</b></td><td><span class="tag">Refactor</span></td><td>Helps slice code and extract services.</td></tr>
+<tr><td><b>Bob Backend services</b></td><td><span class="tag">Cloud</span></td><td>SaaS front door. Fans out to models, Admin DB and metering.</td></tr>
+<tr><td><b>LLMs and Amazon Bedrock</b></td><td><span class="tag">Models</span></td><td>IBM-hosted models and AWS-hosted models that generate the answers.</td></tr>
+<tr><td><b>Admin DB</b></td><td><span class="tag">Data</span></td><td>Administration data for permission and policy. PostgreSQL in the SaaS diagram.</td></tr>
+<tr><td><b>AuthN / AuthZ</b></td><td><span class="tag">Identity</span></td><td>AuthN proves who you are. AuthZ decides what you may do.</td></tr>
+<tr><td><b>Bob Model Gateway</b></td><td><span class="tag">Traffic</span></td><td>Router that every AI request passes through. Picks the model backend.</td></tr>
+<tr><td><b>Redis</b></td><td><span class="tag">State</span></td><td>Fast in-memory store for counters and shared state.</td></tr>
+<tr><td><b>Metering and IBM COS</b></td><td><span class="tag">Accounting</span></td><td>Metering measures usage. IBM Cloud Object Storage holds the durable records, shown as Parquet in the SaaS diagram.</td></tr>
+<tr><td><b>BobShell, Admin dashboard, bobctl</b></td><td><span class="tag">On-prem</span></td><td>Command-line client, administration UI, and the CLI that drives the Bob operator.</td></tr>
+<tr><td><b>Bob operator</b></td><td><span class="tag">On-prem</span></td><td>Manages the lifecycle and deployments of Bob on OpenShift.</td></tr>
+<tr><td><b>Knowledge and RAG data</b></td><td><span class="tag">On-prem</span></td><td>Documents, embeddings, knowledge base and indexes used for retrieval.</td></tr>
+</tbody></table>
+<div class="callout"><b>Reading note.</b> The PDF contains diagrams only. Names, arrows and region labels come from the diagrams. The worked example (CALCPAY, PAYRUN01, TAXCALC, EMPLOYEE) is illustrative.</div>
+</section>
+</main>
+<footer>Source: Bob for Z Architecture Data Flow PDF · Made with IBM Bob</footer>
+<script>
+document.querySelectorAll('section.flow').forEach(sec=>{
+ const svg=sec.querySelector('svg.diagram');
+ const items=[...sec.querySelectorAll('ol.steps li')];
+ const playBtn=sec.querySelector('button.play');
+ let cur=-1,timer=null;
+ function clear(){svg.classList.remove('active');svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));items.forEach(i=>i.classList.remove('sel'));cur=-1}
+ function show(i){clear();const li=items[i];if(!li)return;cur=i;li.classList.add('sel');svg.classList.add('active');
+  li.dataset.edges.split(',').forEach(id=>{const e=svg.querySelector('#e_'+id);if(e)e.classList.add('on')});
+  li.dataset.nodes.split(',').forEach(id=>{const n=svg.querySelector('#n_'+id);if(n)n.classList.add('on')})}
+ function stop(){if(timer){clearInterval(timer);timer=null;playBtn.textContent='Play request flow'}}
+ items.forEach((li,i)=>li.addEventListener('click',()=>{stop();cur===i?clear():show(i)}));
+ playBtn.addEventListener('click',()=>{if(timer){stop();return}playBtn.textContent='Pause';show((cur+1)%items.length);timer=setInterval(()=>show((cur+1)%items.length),2600)});
+ sec.querySelector('button.reset').addEventListener('click',()=>{stop();clear()});
+});
+</script>
+</body></html>
