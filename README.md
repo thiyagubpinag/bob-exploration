@@ -19,7 +19,8 @@ A centralized technical repository containing architectural blueprints, regional
 5. [Headless CI/CD & Security Automation](#headless-cicd--security-automation)
    - [The Authoring vs. Runtime Paradigm](#the-authoring-vs-runtime-paradigm)
    - [Sample CI/CD Pipeline Implementation](#sample-cicd-pipeline-implementation)
-6. [Interactive Visualizers](#interactive-visualizers)
+6. [Security & Product FAQs](#security--product-faqs)
+7. [Interactive Visualizers](#interactive-visualizers)
 
 ---
 
@@ -37,10 +38,13 @@ A centralized technical repository containing architectural blueprints, regional
 ├── bob-ppz-deployments/
 │   ├── bob-for-z.html                     # Bob for Z Architecture (SaaS & On-Premises)
 │   └── Bob for Z Architecture Data Flow.PDF
-└── bob-shell/
-    ├── bob-shell-guide.html               # Bob Shell CLI Setup & Usage Guide
-    ├── bob-shell-vs-ide-comparison.html   # Detailed Matrix: Bob Shell vs. Bob IDE
-    └── bob-headless-cicd-example.html     # Headless CI/CD & Automated Security Auditor
+├── bob-shell/
+│   ├── bob-shell-guide.html               # Bob Shell CLI Setup & Usage Guide
+│   ├── bob-shell-vs-ide-comparison.html   # Detailed Matrix: Bob Shell vs. Bob IDE
+│   └── bob-headless-cicd-example.html     # Headless CI/CD & Automated Security Auditor
+└── faq/
+    ├── Bob Security FAQ for Sales-Approved.XLSX  # Sales-Approved Security & Compliance FAQ
+    └── IBM Bob FAQ.PDF                           # Comprehensive Product & Architecture FAQ
 ```
 
 ---
@@ -239,6 +243,14 @@ jobs:
           fi
           echo "Bob Security Gate passed successfully."
 ```
+
+---
+
+## Security & Product FAQs
+
+The `faq/` directory contains verified documentation and sales-approved responses regarding security, compliance, data handling, and product capabilities:
+- **`Bob Security FAQ for Sales-Approved.XLSX`**: Structured matrix of enterprise security questions covering telemetry, model training boundaries, zero data retention (ZDR), encryption standards, and SOC2/ISO certifications.
+- **`IBM Bob FAQ.PDF`**: Comprehensive guide covering deployment models, platform requirements, LLM integrations, and developer workflows.
 
 ---
 
