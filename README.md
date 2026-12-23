@@ -47,6 +47,8 @@ A centralized technical repository containing architectural blueprints, regional
     ├── bob-pr-policy-governance.html             # PR Policy Enforcement & Enterprise Fleet Governance
     ├── bob-security-faq-search.html              # Interactive Offline Security FAQ Search Engine
     ├── bob-security-faq-explained.html           # Plain-English Security FAQ Explanations & Examples
+    ├── ibm-bob-faq-search.html                   # Interactive Offline Search for the IBM Bob Internal FAQ
+    ├── ibm-bob-faq-explained.html                # Visual, Plain-English Walkthrough of the IBM Bob Internal FAQ
     ├── Bob Security FAQ for Sales-Approved.XLSX  # Sales-Approved Security & Compliance FAQ (Source)
     └── IBM Bob FAQ.PDF                           # Comprehensive Product & Architecture FAQ
 ```
@@ -257,6 +259,8 @@ The `faq/` directory contains verified documentation, interactive offline tools,
 - **[`faq/bob-pr-policy-governance.html`](faq/bob-pr-policy-governance.html)**: Deep-dive into automated PR summaries, central MDM/GPO enterprise policies (`policy.json`), non-overridable security meta-rules, and immutable `EnforcedHooks`.
 - **[`faq/bob-security-faq-search.html`](faq/bob-security-faq-search.html)**: Fast, fully offline, searchable knowledge base covering all 236 sales-approved IBM Bob security, privacy, and compliance FAQs.
 - **[`faq/bob-security-faq-explained.html`](faq/bob-security-faq-explained.html)**: Plain-English explanations and real-world analogies for all approved security Q&As.
+- **[`faq/ibm-bob-faq-search.html`](faq/ibm-bob-faq-search.html)**: Offline searchable version of `IBM Bob FAQ.PDF` (on-prem, Desktop, Premium Packages, positioning), each answer with a plain-English summary and example.
+- **[`faq/ibm-bob-faq-explained.html`](faq/ibm-bob-faq-explained.html)**: Visual overview of `IBM Bob FAQ.PDF` with key dates, deployment comparison, package comparison and click-to-open explanations.
 - **`Bob Security FAQ for Sales-Approved.XLSX`**: Master spreadsheet of enterprise security questions covering telemetry, model training boundaries, zero data retention (ZDR), encryption standards, and SOC2/ISO certifications.
 - **`IBM Bob FAQ.PDF`**: Comprehensive guide covering deployment models, platform requirements, LLM integrations, and developer workflows.
 
@@ -274,4 +278,4 @@ To view the interactive diagrams, state machine flows, and comparison matrices:
    - **Regional Deployments**: [`bob-deployments/us.html`](bob-deployments/us.html), [`bob-deployments/europe.html`](bob-deployments/europe.html), [`bob-deployments/japan.html`](bob-deployments/japan.html)
    - **Bob for Z Architecture**: [`bob-ppz-deployments/bob-for-z.html`](bob-ppz-deployments/bob-for-z.html)
    - **Bob Shell Guides**: [`bob-shell/bob-shell-guide.html`](bob-shell/bob-shell-guide.html), [`bob-shell/bob-shell-vs-ide-comparison.html`](bob-shell/bob-shell-vs-ide-comparison.html), [`bob-shell/bob-headless-cicd-example.html`](bob-shell/bob-headless-cicd-example.html)
-   - **Governance & FAQ Visualizers**: [`faq/bob-real-world-use-cases.html`](faq/bob-real-world-use-cases.html), [`faq/bob-pr-policy-governance.html`](faq/bob-pr-policy-governance.html), [`faq/bob-security-faq-search.html`](faq/bob-security-faq-search.html), [`faq/bob-security-faq-explained.html`](faq/bob-security-faq-explained.html)
+   - **Governance & FAQ Visualizers**: [`faq/bob-real-world-use-cases.html`](faq/bob-real-world-use-cases.html), [`faq/bob-pr-policy-governance.html`](faq/bob-pr-policy-governance.html), [`faq/bob-security-faq-search.html`](faq/bob-security-faq-search.html), [`faq/bob-security-faq-explained.html`](faq/bob-security-faq-explained.html), [`faq/ibm-bob-faq-search.html`](faq/ibm-bob-faq-search.html), [`faq/ibm-bob-faq-explained.html`](faq/ibm-bob-faq-explained.html)
